@@ -1,0 +1,7 @@
+# ENTWURF: Suchmaschinen sind ausgesperrt, solange ENTWURF = True in build.py steht.
+# Nach der Veröffentlichung (ENTWURF = False) steht hier automatisch:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://blumreich.at/sitemap.xml
+User-agent: *
+Disallow: /

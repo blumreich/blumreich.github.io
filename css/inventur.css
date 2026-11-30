@@ -1,0 +1,146 @@
+/* Zettel-Inventur (Lead-Magnet). Alle Klassen mit zi- vorn, damit nichts mit der Website kollidiert.
+   Farben aus style.css (:root). Stand 23.11.2026. */
+
+.zi{background:var(--card);border-radius:20px;box-shadow:0 2px 4px rgba(20,25,34,.05),0 18px 44px rgba(20,25,34,.10);padding:22px 22px 26px;max-width:600px;width:100%;position:relative;scroll-margin-top:96px}
+.zi p{margin:0}
+.zi button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.zi h2{font-size:1.35rem;line-height:1.25;margin:0;letter-spacing:-.01em}
+.zi-oben{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.zi-fortschritt{flex:1;height:6px;border-radius:3px;background:var(--linie);overflow:hidden}
+.zi-fortschritt i{display:block;height:100%;width:0;background:var(--cyan);border-radius:3px;transition:width .35s ease}
+.zi-zurueck{font-size:.85rem;color:var(--grau);padding:4px 2px;display:none;white-space:nowrap}
+.zi-zurueck.an{display:inline-block}
+.zi-screen{animation:zi-rein .3s ease}
+@keyframes zi-rein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zi-screen{animation:none}}
+
+.zi-klein{font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan-text);margin-bottom:6px!important}
+.zi-text{color:var(--grau);margin-top:8px!important;font-size:.95rem}
+
+.zi-knopf{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:var(--r-knopf);background:var(--cyan)!important;color:#fff!important;font-weight:500!important;font-size:1.05rem!important;margin-top:20px;transition:background .15s,opacity .15s}
+.zi-knopf:hover{background:#09667F!important}
+.zi-knopf:disabled{opacity:.35;cursor:default}
+.zi-knopf.zi-zweit{background:transparent!important;color:var(--cyan-text)!important;border:1.5px solid #BFDCE6!important;font-size:.95rem!important;min-height:48px;margin-top:10px}
+.zi-knopf.zi-zweit:hover{background:var(--cyan-flaeche)!important}
+
+.zi-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.zi-chip{background:var(--card)!important;border:1.5px solid var(--linie)!important;border-radius:999px;padding:8px 14px!important;font-size:.93rem!important;transition:all .12s;text-align:left}
+.zi-chip:hover{border-color:#BFDCE6!important}
+.zi-chip[aria-pressed="true"]{background:var(--cyan)!important;border-color:var(--cyan)!important;color:#fff!important}
+.zi-chip[aria-pressed="true"]::before{content:"✓ "}
+.zi-eigen{display:flex;gap:8px;margin-top:14px}
+.zi-eigen input{flex:1;min-width:0;font:inherit;font-size:16px;border:1.5px solid var(--linie);border-radius:var(--r-knopf);padding:10px 14px;background:var(--card);color:var(--ink)}
+.zi-eigen input:focus{outline:none;border-color:var(--cyan)}
+.zi-eigen button{flex:none;border-radius:var(--r-knopf);background:var(--graphit)!important;color:#fff!important;padding:0 16px!important;font-weight:500}
+.zi-zaehler{font-size:.85rem;color:var(--grau);margin-top:12px!important;min-height:20px}
+
+.zi-karte{background:var(--bg);border-radius:16px;padding:18px 16px;margin-top:16px}
+.zi-frage{font-weight:500;font-size:.95rem;margin-bottom:10px!important}
+.zi-frage span{font-weight:400;color:var(--grau)}
+.zi-trenn{height:1px;background:var(--linie);margin:18px 0 14px}
+
+.zi-menge{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.zi-einheit{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;min-width:210px}
+.zi-einheit button{border:1.5px solid var(--linie)!important;border-radius:var(--r-knopf);padding:9px 2px!important;font-size:.88rem!important;font-weight:500;background:var(--card)!important;transition:all .12s}
+.zi-einheit button[aria-pressed="true"]{background:var(--cyan)!important;border-color:var(--cyan)!important;color:#fff!important}
+
+.zi-stepper{display:inline-flex;align-items:center;border:1.5px solid var(--linie);border-radius:var(--r-knopf);background:var(--card);flex:none}
+.zi-stepper button{width:40px;height:40px;font-size:1.25rem!important;font-weight:500;color:var(--cyan-text)!important;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.zi-stepper button:hover{background:var(--cyan-flaeche)!important}
+.zi-stepper output{min-width:64px;text-align:center;font-weight:500;font-size:.95rem;white-space:nowrap}
+.zi-stepper output small{font-weight:400;color:var(--grau);font-size:.75rem;margin-left:2px}
+
+.zi-schritt{border:1.5px solid var(--linie);border-radius:var(--r-knopf);margin-top:8px;transition:all .12s;background:var(--card)}
+.zi-schritt.an{border-color:var(--cyan);background:var(--cyan-flaeche)}
+.zi-kopfz{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 12px!important}
+.zi-box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #9AA4B2;display:flex;align-items:center;justify-content:center;transition:all .12s;background:#fff}
+.zi-schritt.an .zi-box{background:var(--cyan);border-color:var(--cyan)}
+.zi-schritt.an .zi-box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(40deg)}
+.zi-kopfz strong{display:block;font-weight:500;font-size:.95rem;line-height:1.3}
+.zi-kopfz small{display:block;color:var(--grau);font-size:.8rem;line-height:1.3}
+.zi-minuten{display:none;align-items:center;justify-content:space-between;gap:10px;padding:0 12px 11px 48px;font-size:.85rem;color:var(--grau)}
+.zi-schritt.an .zi-minuten{display:flex}
+.zi-minuten .zi-stepper{border-color:#BFDCE6}
+.zi-minuten .zi-stepper button{width:36px;height:36px}
+.zi-zwischen{margin-top:14px!important;font-size:.88rem;color:var(--grau);background:var(--card);border-radius:var(--r-knopf);padding:10px 12px}
+.zi-zwischen b{color:var(--ink);font-weight:500}
+
+.zi-geschafft{text-align:center;padding-top:4px}
+.zi-haken{width:60px;height:60px;border-radius:18px;background:var(--graphit);margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.zi-haken::after{content:"";width:13px;height:24px;border:solid var(--cyan-hell);border-width:0 4px 4px 0;transform:translateY(-3px) rotate(40deg)}
+.zi-zeit{display:inline-block;margin-top:10px;background:var(--cyan-flaeche);color:var(--cyan-text);font-weight:500;font-size:.85rem;border-radius:999px;padding:4px 14px}
+.zi-ersparnis{background:var(--graphit);color:#fff;border-radius:16px;padding:18px 16px;margin-top:18px}
+.zi-ersparnis .zi-ueber{font-size:.88rem;color:#D5DBE5}
+.zi-kacheln{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.zi-kachel{background:rgba(255,255,255,.07);border-radius:var(--r-knopf);padding:10px 12px}
+.zi-kachel small{display:block;font-size:.78rem;color:#AEB7C4}
+.zi-kachel b{display:block;font-size:1.2rem;font-weight:700;color:var(--cyan-hell);line-height:1.25;white-space:nowrap}
+.zi-kachel.zi-jahr{grid-column:1/-1;background:rgba(79,195,224,.14)}
+.zi-kachel.zi-jahr b{font-size:1.9rem}
+.zi-heute{font-size:.85rem;color:#D5DBE5;margin-top:12px!important}
+.zi-euro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-size:.88rem;color:#D5DBE5}
+.zi-euro input{width:90px;font:inherit;font-size:16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;padding:6px 10px}
+.zi-euro input:focus{outline:none;border-color:var(--cyan-hell)}
+.zi-euro output{color:#fff;font-weight:500}
+.zi-liste{background:var(--card);border:1.5px solid var(--linie);border-radius:16px;padding:6px 16px 14px;margin-top:14px}
+.zi-zeile{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--linie)}
+.zi-zeile:first-child{border-top:0}
+.zi-zeile .zi-name{font-weight:500;font-size:.95rem}
+.zi-zeile .zi-wert{font-weight:500;font-size:.88rem;color:var(--grau);text-align:right;white-space:nowrap}
+.zi-zeile .zi-balken{grid-column:1/-1;height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
+.zi-zeile .zi-balken i{display:block;height:100%;border-radius:4px}
+.zi-zeile .zi-stufe{grid-column:1/-1;font-size:.8rem;color:var(--grau)}
+.zi-st1 .zi-balken i{background:var(--cyan)} .zi-st1 .zi-wert{color:var(--cyan-text)}
+.zi-st2 .zi-balken i{background:#7FBFD3}
+.zi-st3 .zi-balken i{background:#C5CCD6}
+.zi details{margin-top:12px;font-size:.82rem;color:var(--grau)}
+.zi summary{cursor:pointer;color:var(--cyan-text);font-weight:500}
+.zi details p,.zi details ul{margin-top:8px}
+.zi details ul{padding-left:18px}
+.zi-check{border:1.5px solid #BFDCE6;border-radius:16px;padding:20px 16px;margin-top:16px}
+.zi-check h2 span{color:var(--cyan-text)}
+.zi-check > p{color:var(--grau);font-size:.95rem;margin-top:8px!important}
+.zi-check ul{list-style:none;margin:12px 0 0;padding:0;font-size:.95rem}
+.zi-check li{padding-left:18px;position:relative;margin-top:6px}
+.zi-check li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.zi-privat{font-size:.8rem;color:var(--grau);text-align:center;margin-top:16px!important}
+.zi-neu{display:block;margin:12px auto 0;font-size:.88rem!important;color:var(--grau)!important;text-decoration:underline;padding:6px!important}
+.zi-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.88rem;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:90}
+.zi-toast.an{opacity:1}
+@media (max-width:420px){.zi{padding:18px 14px 22px;border-radius:16px}.zi-kachel b{font-size:1.05rem}.zi-kachel{padding:9px 9px}}
+
+/* ---------- Seite zettel-inventur.html ---------- */
+.zi-seite{padding:48px 0 72px}
+.zi-seite .raster{display:grid;grid-template-columns:.85fr 1fr;gap:56px;align-items:start}
+.zi-seite .intro{position:sticky;top:110px}
+.zi-seite .intro h1{font-size:clamp(2rem,4.4vw,3rem)}
+.zi-punkte{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.zi-punkte li{display:flex;gap:12px;align-items:center;font-size:.95rem}
+.zi-punkte b{flex:none;width:36px;height:36px;border-radius:10px;background:var(--cyan-flaeche);color:var(--cyan-text);display:grid;place-items:center;font-weight:500}
+@media (max-width:980px){.zi-seite .raster{grid-template-columns:1fr;gap:28px}.zi-seite .intro{position:static}.zi{margin:0 auto}}
+@media (max-width:720px){.zi-seite{padding:24px 0 48px}.zi-punkte,.zi-seite .intro .lead{display:none}.zi-seite .intro h1{margin-bottom:0}}
+
+/* ---------- Teaser auf der Startseite ---------- */
+.zi-teaser .raster{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.zi-teaser h2{font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.zi-teaser .kacheln{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px;max-width:30em}
+.zi-teaser .kacheln div{background:rgba(255,255,255,.06);border-radius:var(--r-knopf);padding:10px 12px;font-size:.8rem;color:#AEB7C4}
+.zi-teaser .kacheln b{display:block;color:var(--cyan-hell);font-size:1rem;font-weight:500}
+.zi-start{background:var(--card);color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 18px 44px rgba(0,0,0,.25)}
+.zi-start h3{margin-bottom:.2em}
+.zi-start > p{color:var(--grau)!important;font-size:.95rem}
+.zi-start .zi-chips a{display:inline-block;background:var(--bg);border:1.5px solid var(--linie);border-radius:999px;padding:8px 14px;font-size:.93rem;color:var(--ink);text-decoration:none;transition:all .12s}
+.zi-start .zi-chips a:hover{border-color:var(--cyan);color:var(--cyan-text);background:var(--cyan-flaeche)}
+.zi-start .zi-chips a::before{content:"+ ";color:var(--cyan-text)}
+.zi-start .btn{width:100%;justify-content:center;margin-top:20px}
+.zi-start .klein{text-align:center;margin:12px 0 0}
+@media (max-width:980px){.zi-teaser .raster{grid-template-columns:1fr;gap:32px}}
+@media (max-width:520px){.zi-teaser .kacheln{display:none}}
+
+/* Hinweis in der Navigation und in den Tool-Seiten */
+.zi-hinweis{display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--cyan-flaeche);border-radius:var(--r-karte);padding:22px 26px;margin-top:28px;text-decoration:none;color:var(--ink)}
+.zi-hinweis:hover{color:var(--ink);background:#D3EAF1}
+.zi-hinweis b{display:block;font-weight:500;font-size:1.05rem}
+.zi-hinweis span{color:#0A4D66;font-size:.92rem}
+.zi-hinweis .ico{color:var(--cyan-text)}
+.cta .knoepfe{display:flex;flex-wrap:wrap;gap:12px;flex:none}
