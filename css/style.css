@@ -364,6 +364,7 @@ h2.h3{font-size:1.3rem;font-weight:500;line-height:1.35;letter-spacing:0}
   .fuss li a{display:inline-block;padding:6px 0}                          /* größere Tippfläche */
   .fuss li{margin-bottom:.2em}
   .hero .aktionen .btn{flex:1 1 100%;justify-content:center}              /* Knöpfe volle Breite am Handy */
+  .hero{padding:28px 0 36px}                                              /* weniger Luft zwischen Kopf und Hero am Handy */
   .cta .knoepfe{width:100%}.cta .knoepfe .btn{flex:1 1 100%;justify-content:center}
 }
 
