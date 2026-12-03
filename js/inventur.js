@@ -33,7 +33,7 @@
   var EINHEIT = [{k:"t",t:"pro Tag",w:TAGE_WOCHE},{k:"w",t:"pro Woche",w:1},{k:"m",t:"pro Monat",w:1/WOCHEN_MONAT}];
   var MENGEN = [1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,75,100];
   var MINUTEN = [1,2,3,4,5,7,10,15,20,30,45,60,90,120];
-  var MAIL = wurzel.getAttribute("data-mail") || "mathias@blumreich.at";
+  var MAIL = wurzel.getAttribute("data-mail") || "radlhias.tv@gmail.com";
   var KEY = "blumreich-zettel-inventur-v2";
 
   wurzel.innerHTML = '<div class="zi-oben"><div class="zi-fortschritt" aria-hidden="true"><i></i></div><button class="zi-zurueck" type="button">← Zurück</button></div><div class="zi-inhalt" aria-live="polite"></div>';
