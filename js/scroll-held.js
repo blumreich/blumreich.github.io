@@ -32,7 +32,7 @@
   var ZETTEL = [
     { art: "formular", hand: [["Huber Fr.", 18, -30, -50, -4], ["Angebot", 21, -12, -10, -3, "u"], ["Bad+WC !!", 18, 2, 22, 2], ["bis Fr. ?", 15, 22, 70, -6]],
       titel: "Angebot Huber", unter: "bis Freitag raus", x: 214, y: 236, r: -8, w: 172, h: 212, f: "papier", ab: 0, sp: 0, ze: 0 },
-    { art: "karo", kaffee: true, hand: [["Rg 1043", 22, -8, -52, -5, "u"], ["noch nicht", 16, 6, -14, 3], ["bezahlt ??", 18, -2, 14, -2], ["→ mahnen", 15, 14, 54, -8]],
+    { art: "karo", kaffee: true, hand: [["Rg 1043", 22, -8, -52, -5, "u"], ["noch nicht", 16, 6, -14, 3], ["bezahlt ??", 18, -2, 14, -2], ["-> mahnen", 15, 14, 54, -8]],
       titel: "Rechnung 1043", unter: "heute verschicken", x: 392, y: 214, r: 7, w: 160, h: 200, f: "weiss", ab: 0, sp: 1, ze: 0 },
     { art: "block", hand: [["Mails!!", 22, -16, -40, -3], ["- Gruber", 16, -12, -6, 2], ["- Mayr ?", 16, -8, 20, -1, "x"], ["- Hausverw.", 15, 0, 48, 3]],
       titel: "E-Mails", unter: "beantwortet 10:12", x: 304, y: 340, r: -3, w: 156, h: 196, f: "papier", ab: 0, sp: 2, ze: 0 },
@@ -56,6 +56,26 @@
     if (eltern) eltern.appendChild(e);
     return e;
   }
+  // Handschrift: feste Pfade aus scroll-held-schrift.js (Caveat). Jeder Buchstabe einmal in <defs>, Zeilen per <use>.
+  var SCHRIFT = window.HS_SCHRIFT, FAKTOR = 1.22, defs = spur.querySelector("svg defs");
+  if (SCHRIFT) for (var zch in SCHRIFT) el("path", { id: "hs-z" + zch.charCodeAt(0), d: SCHRIFT[zch][1] }, defs);
+  function schreibe(eltern, text, groesse, mitte) {
+    if (!SCHRIFT) {
+      var t = el("text", { x: 0, y: 0, "font-size": groesse, "text-anchor": mitte ? "middle" : "start" }, eltern);
+      t.textContent = text;
+      return text.length * groesse * 0.54;
+    }
+    var sk = groesse * FAKTOR / 100, breite = 0, g = el("g", {}, eltern);
+    for (var i = 0; i < text.length; i++) {
+      var b = SCHRIFT[text[i]];
+      if (!b) continue;
+      el("use", { href: "#hs-z" + text.charCodeAt(i), x: f2(breite) }, g);
+      breite += b[0];
+    }
+    g.setAttribute("transform", "translate(" + f2(mitte ? -breite * sk / 2 : 0) + " 0) scale(" + sk.toFixed(4) + ")");
+    return breite * sk;
+  }
+
   var stapel = $("hs-zettel");
   ZETTEL.forEach(function (z) {
     z.g = el("g", {}, stapel);
@@ -87,9 +107,7 @@
     z.handG = el("g", { "class": "hand", fill: tinte, "text-anchor": "middle" }, z.g);
     z.hand.forEach(function (h) {
       var g = el("g", { transform: "translate(" + h[2] + " " + h[3] + ") rotate(" + h[4] + ")" }, z.handG);
-      var t = el("text", { x: 0, y: 0, "font-size": h[1] }, g);
-      t.textContent = h[0];
-      var halb = h[0].length * h[1] * 0.27;
+      var halb = schreibe(g, h[0], h[1], true) / 2;
       if (h[5] === "u") el("path", { d: "M" + (-halb) + " 5c" + (halb * 0.6) + " 2 " + (halb * 1.3) + " -2 " + (halb * 2) + " 1", fill: "none", stroke: tinte, "stroke-width": 1.5, "stroke-linecap": "round" }, g);
       if (h[5] === "x") el("path", { d: "M" + (-halb - 3) + " " + (-h[1] * 0.3) + "c" + (halb * 0.7) + " -3 " + (halb * 1.4) + " 3 " + (halb * 2 + 6) + " -1", fill: "none", stroke: tinte, "stroke-width": 1.8, "stroke-linecap": "round" }, g);
     });
@@ -130,6 +148,14 @@
   });
   var kurvenLaenge = kurve.getTotalLength ? kurve.getTotalLength() : 80;
   kurve.setAttribute("stroke-dasharray", f2(kurvenLaenge));
+
+  // "Wo war nochmal …?" ebenfalls als Pfad
+  if (SCHRIFT) {
+    var chaosNeu = el("g", { fill: chaos.getAttribute("fill"), opacity: 0, transform: "translate(300 62) rotate(-3)" }, chaos.parentNode);
+    schreibe(chaosNeu, chaos.textContent, 24, true);
+    chaos.parentNode.removeChild(chaos);
+    chaos = chaosNeu;
+  }
 
   var letzteStufe = -1;
   function zeichne(gesamt) {
