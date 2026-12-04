@@ -1,6 +1,6 @@
 /* Scroll-Hero "Zettelflut → Auftragsboard am iPad", Stand 04.12.2026.
    Der Scroll-Fortschritt p (0 bis 1) über die hohe .spur steuert alles.
-   Phasen: 1 Zettelflut (0–0,32) · 2 Sortiert (0,32–0,62) · 3 iPad (0,6–0,82) · 4 Karte wandert auf "Erledigt" (0,84–1). */
+   Phasen (Anteil der Animation): 1 Zettelflut · 2 Sortiert · 3 iPad, Rechnung wandert auf "Erledigt" (bis 0,76) · 4 Bezahlt: Kontoauszug, Kontostand wächst (0,76–1). */
 (function () {
   var spur = document.getElementById("held-spur");
   if (!spur) return;
@@ -110,8 +110,31 @@
   function mix(a, b, t) { return a + (b - a) * t; }
   function f2(x) { return x.toFixed(2); }
 
+  // Kontoauszug: Zahlungseingänge, die zu Karten im Board gehören
+  var konto = $("hs-konto"), stand = $("hs-stand"), plus = $("hs-plus"), kurve = $("hs-kurve");
+  var START = 3214.60;
+  var BUCHUNGEN = [["04.12.", "Rg. 1043 · Huber", 2380.00, 1], ["04.12.", "Rg. 1044 · Bauer", 865.40, 6], ["04.12.", "Anzahlung · Gruber", 1500.00, 5]];
+  var SUMME = BUCHUNGEN.reduce(function (a, b) { return a + b[2]; }, 0);
+  function euro(x) {
+    var t = Math.abs(x).toFixed(2).split("."), g = t[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return g + "," + t[1] + " €";
+  }
+  var zeilenG = $("hs-buchungen");
+  BUCHUNGEN.forEach(function (b, j) {
+    var g = el("g", { opacity: 0 }, zeilenG);
+    var y = 110 + j * 17;
+    el("text", { x: 14, y: y, fill: "#5A6270", "font-size": 8.5 }, g).textContent = b[0];
+    el("text", { x: 46, y: y, fill: "#141922" }, g).textContent = b[1];
+    el("text", { x: 236, y: y, fill: "#0A6A8A", "font-weight": 700, "text-anchor": "end" }, g).textContent = "+ " + euro(b[2]);
+    b.g = g;
+  });
+  var kurvenLaenge = kurve.getTotalLength ? kurve.getTotalLength() : 80;
+  kurve.setAttribute("stroke-dasharray", f2(kurvenLaenge));
+
   var letzteStufe = -1;
-  function zeichne(p) {
+  function zeichne(gesamt) {
+    // Bis 0,76: Zettel → iPad. Danach: Geld kommt rein.
+    var p = klemm(gesamt / 0.76), k = abschnitt(gesamt, 0.76, 0.98);
     var c = abschnitt(p, 0.84, 0.95);    // Rechnung wandert auf "Erledigt"
     var c2 = abschnitt(p, 0.9, 0.98);    // Aufmaß rückt nach oben
 
@@ -173,14 +196,36 @@
     chip2.setAttribute("opacity", f2(t));
     chip2.setAttribute("transform", "translate(" + f2((1 - t) * 16) + " 0)");
 
-    var stufe = p < 0.32 ? 0 : p < 0.62 ? 1 : 2;
+    // Phase "Bezahlt": Kontoauszug, Buchungen, Kontostand wächst
+    var a = abschnitt(k, 0, 0.14), dazu = 0, puls = [];
+    konto.setAttribute("opacity", f2(a));
+    konto.setAttribute("transform", "translate(338 " + f2(336 + (1 - a) * 24) + ")");
+    BUCHUNGEN.forEach(function (b, j) {
+      var t = abschnitt(k, 0.16 + j * 0.26, 0.3 + j * 0.26);
+      b.g.setAttribute("opacity", f2(t));
+      b.g.setAttribute("transform", "translate(" + f2((1 - t) * 12) + " 0)");
+      dazu += b[2] * abschnitt(k, 0.18 + j * 0.26, 0.38 + j * 0.26);
+      puls[b[3]] = Math.sin(Math.PI * klemm((k - 0.14 - j * 0.26) / 0.3));
+    });
+    stand.textContent = euro(START + dazu);
+    plus.textContent = "+ " + euro(dazu);
+    plus.setAttribute("opacity", f2(abschnitt(k, 0.16, 0.24)));
+    kurve.setAttribute("stroke-dashoffset", f2(kurvenLaenge * (1 - (0.12 + 0.88 * dazu / SUMME) * (a > 0 ? 1 : 0))));
+    ZETTEL.forEach(function (z, i) {
+      if (!z.titel) return;
+      var w = puls[i] > 0 ? puls[i] : 0;
+      z.blatt.setAttribute("stroke", "#0B7A9C");
+      z.blatt.setAttribute("stroke-width", f2(2 * w));
+    });
+
+    var stufe = p < 0.32 ? 0 : p < 0.62 ? 1 : gesamt < 0.78 ? 2 : 3;
     if (stufe !== letzteStufe) {
       letzteStufe = stufe;
       for (var k = 0; k < schritte.length; k++) schritte[k].classList.toggle("aktiv", k === stufe);
     }
-    if (balken) balken.style.width = (p * 100).toFixed(2) + "%";
-    if (hinweis) hinweis.style.opacity = f2(1 - abschnitt(p, 0, 0.05));
-    if (skip) skip.classList.toggle("weg", p > 0.96);
+    if (balken) balken.style.width = (gesamt * 100).toFixed(2) + "%";
+    if (hinweis) hinweis.style.opacity = f2(1 - abschnitt(gesamt, 0, 0.04));
+    if (skip) skip.classList.toggle("weg", gesamt > 0.96);
   }
 
   if (ruhig) { zeichne(1); return; }

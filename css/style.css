@@ -464,7 +464,7 @@ h2.h3{font-size:1.3rem;font-weight:500;line-height:1.35;letter-spacing:0}
 
 .scrollheld{padding:0}
 .scrollheld .spur{position:relative}
-.held-js .scrollheld .spur{height:340vh}
+.held-js .scrollheld .spur{height:430vh}
 .held-js.held-statisch .scrollheld .spur{height:auto}
 
 .buehne{position:relative;padding:56px 0 48px}
@@ -514,7 +514,7 @@ html:not(.held-js) .held-bild{display:none}
 
 /* Tablet und Handy: Text oben, Bild darunter */
 @media (max-width:980px){
-  .held-js .scrollheld .spur{height:280vh}
+  .held-js .scrollheld .spur{height:350vh}
   .buehne-raster{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:4px;padding-top:18px}
   .held-js:not(.held-statisch) .held-text .vorteile{display:none}
   .held-bild{padding:4px 0 30px}
@@ -531,7 +531,9 @@ html:not(.held-js) .held-bild{display:none}
   .held-text .aktionen .btn svg{display:none}
   .held-schritte{font-size:.72rem;margin-top:4px}
   #hs-chip1,#hs-chip2{display:none}
-  .held-schritte li{padding:4px 9px 4px 4px}
+  .held-schritte{gap:2px}
+  .held-schritte li{padding:4px 7px 4px 4px;white-space:nowrap;gap:5px}
+  .held-schritte li::before{width:17px;height:17px}
   .held-js:not(.held-statisch) .held-skip{right:14px;top:14px;bottom:auto}
 }
 @media (max-width:720px) and (max-height:700px){
