@@ -507,6 +507,11 @@ html:not(.held-js) .held-bild{display:none}
 .schnell{transition:opacity .25s}
 .held-laeuft .schnell{opacity:0;pointer-events:none}
 
+/* Breite Bildschirme: iPad darf in den rechten Seitenrand wachsen (bis 280 px) */
+@media (min-width:1200px){
+  .held-bild{margin-right:calc(-1 * min(280px, (100vw - var(--breite)) / 2))}
+}
+
 /* Tablet und Handy: Text oben, Bild darunter */
 @media (max-width:980px){
   .held-js .scrollheld .spur{height:280vh}
