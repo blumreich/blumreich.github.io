@@ -6,7 +6,8 @@
   if (!spur) return;
   var html = document.documentElement;
   var NS = "http://www.w3.org/2000/svg";
-  var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Ruhiges Schlussbild statt Animation: bei "weniger Bewegung" und auf dem Handy (dort ruckelt das Neuzeichnen beim Scrollen)
+  var ruhig = window.matchMedia && (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 720px)").matches);
   html.classList.add("held-js");
   if (ruhig) html.classList.add("held-statisch");
 

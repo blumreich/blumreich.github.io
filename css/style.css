@@ -482,6 +482,8 @@ h2.h3{font-size:1.3rem;font-weight:500;line-height:1.35;letter-spacing:0}
 .held-bild svg{flex:0 1 auto;min-height:0;width:100%;height:auto;max-height:calc(100% - 56px);overflow:hidden;margin-top:-4%}
 html:not(.held-js) .held-bild{display:none}
 .held-statisch .held-bild svg{height:min(480px,70vh);flex:none}
+.held-statisch .held-schritte{display:none}
+.held-statisch .held-bild{padding-bottom:0}
 .held-bild svg text{font-family:var(--font)}
 .held-bild svg .hand text{font-family:"Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS",cursive}
 
@@ -531,6 +533,8 @@ html:not(.held-js) .held-bild{display:none}
   .held-text .aktionen .btn svg{display:none}
   .held-schritte{font-size:.72rem;margin-top:4px}
   #hs-chip1,#hs-chip2{display:none}
+  .held-statisch .buehne{padding:8px 0 12px}
+  .held-statisch .held-bild svg{height:auto;max-height:none;margin-top:-9%}
   .held-schritte{gap:2px}
   .held-schritte li{padding:4px 7px 4px 4px;white-space:nowrap;gap:5px}
   .held-schritte li::before{width:17px;height:17px}
