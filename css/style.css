@@ -583,3 +583,19 @@ html:not(.held-js) .held-bild{display:none}
   .nav a{padding:13px 14px}
   .nav .btn{margin:10px 0 0;justify-content:center}
 }
+
+/* Zwei Wege und großes Programm (10.12.2026) */
+.wege .weg{display:flex;flex-direction:column;gap:.2em;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.wege .weg:hover{transform:translateY(-2px)}
+.wege .weg .label{margin-bottom:.2em}
+.wege .weg .weiter{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;font-weight:500;color:var(--cyan-text);font-size:.93rem}
+.wege .weg .weiter .ico{width:18px;height:18px}
+.spot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding:36px}
+.spot h3{font-size:1.6rem;margin:.4em 0 .3em}
+.spot .haken{margin:1em 0 1.2em}
+.spot .shop-fuss{margin-bottom:1.2em}
+.spot .aktionen{margin-top:0}
+.spot-bild{display:block;border-radius:12px;overflow:hidden;background:#E8ECF2;box-shadow:var(--schatten)}
+.spot-bild img{display:block;width:100%;height:auto}
+@media (max-width:900px){.spot{grid-template-columns:minmax(0,1fr);padding:24px}.spot-bild{order:-1}}
+
