@@ -584,34 +584,84 @@ html:not(.held-js) .held-bild{display:none}
   .nav .btn{margin:10px 0 0;justify-content:center}
 }
 
-/* Zwei Wege und großes Programm (10.12.2026). Achtung: .weg ist die Liste im Scroll-Hero, darum .wegkarte */
-.wege{align-items:stretch}
-.wegkarte{display:flex;flex-direction:column;padding:34px 34px 28px;text-decoration:none;color:inherit;border:1px solid var(--linie);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
-.wegkarte::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--cyan-text)}
-.wegkarte.mass::before{background:var(--ink)}
-.wegkarte:hover{transform:translateY(-3px);border-color:transparent;box-shadow:0 2px 4px rgba(20,25,34,.05),0 14px 34px rgba(20,25,34,.10)}
-.wegkarte-kopf{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.wegkarte-kopf .ico-box{margin:0}
-.wegkarte-kopf .label{margin:0}
-.wegkarte.mass .ico-box{background:#E8ECF2;color:var(--ink)}
-.wegkarte h3{font-size:1.4rem;line-height:1.3;margin:0 0 .45em}
-.wegkarte .wegkarte-text{margin:0 0 1.1em}
-.wegkarte .haken{margin:0 0 1.4em}
-.wegkarte-beispiele{margin-top:auto;padding-top:18px;border-top:1px solid var(--linie)}
-.wegkarte-beispiele small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grau);margin-bottom:10px}
-.wegkarte-beispiele div{display:flex;flex-wrap:wrap;gap:6px}
-.wegkarte-beispiele span{font-size:.84rem;padding:4px 11px;border-radius:999px;background:#EEF1F5;color:var(--ink)}
-.wegkarte.fertig .wegkarte-beispiele span{background:var(--cyan-flaeche);color:var(--cyan-text)}
-.wegkarte .weiter{margin-top:22px;display:flex;align-items:center;gap:8px;font-weight:500;color:var(--cyan-text)}
-.wegkarte .weiter .ico{width:18px;height:18px;transition:transform .2s}
-.wegkarte:hover .weiter .ico{transform:translateX(4px)}
-@media (max-width:720px){.wegkarte{padding:26px 22px 22px}.wegkarte h3{font-size:1.25rem}}
-.spot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding:36px}
-.spot h3{font-size:1.6rem;margin:.4em 0 .3em}
-.spot .haken{margin:1em 0 1.2em}
-.spot .shop-fuss{margin-bottom:1.2em}
-.spot .aktionen{margin-top:0}
-.spot-bild{display:block;border-radius:12px;overflow:hidden;background:#E8ECF2;box-shadow:var(--schatten)}
-.spot-bild img{display:block;width:100%;height:auto}
-@media (max-width:900px){.spot{grid-template-columns:minmax(0,1fr);padding:24px}.spot-bild{order:-1}}
+/* Zwei Wege (seit 11.12.2026 als Bilder): links hell = fertig kaufen, rechts dunkel = Maßanfertigung.
+   Achtung: .weg ist die Liste im Scroll-Hero, darum .wegkarte / .weg-* */
+.wege{display:grid;grid-template-columns:1fr 1fr;gap:28px;position:relative}
+.wege-oder{position:absolute;left:50%;top:150px;transform:translate(-50%,-50%);z-index:3;width:58px;height:58px;border-radius:50%;
+  background:#fff;color:var(--ink);font-weight:600;font-size:.9rem;display:grid;place-items:center;box-shadow:0 4px 18px rgba(20,25,34,.16)}
+.wegkarte{display:flex;flex-direction:column;border-radius:var(--r-karte);overflow:hidden;text-decoration:none;color:inherit;
+  box-shadow:var(--schatten);transition:transform .25s,box-shadow .25s}
+.wegkarte:hover{transform:translateY(-4px);box-shadow:0 4px 8px rgba(20,25,34,.06),0 22px 48px rgba(20,25,34,.14)}
+.wegkarte.fertig{background:#fff}
+.wegkarte.mass{background:var(--ink);color:#fff}
+.weg-buehne{position:relative;height:300px;overflow:hidden}
+.fertig .weg-buehne{background:radial-gradient(120% 90% at 20% 10%,#DDF3F7 0%,#C6E8EF 45%,#A9DCE6 100%)}
+.mass .weg-buehne{background:radial-gradient(120% 90% at 80% 10%,#2C3646 0%,#1B2230 60%,#141922 100%)}
+.weg-bild{position:absolute;display:block;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(10,20,40,.22);transition:transform .35s}
+.weg-bild img{display:block;width:100%;height:auto}
+.fertig .b1{width:74%;left:9%;top:34px;transform:rotate(-2deg)}
+.fertig .b2{width:58%;right:7%;bottom:28px;transform:rotate(1.5deg);border-radius:14px}
+.fertig:hover .b1{transform:rotate(-1deg) translateY(-4px)}
+.fertig:hover .b2{transform:rotate(0) translateY(-6px)}
+.weg-stempel{position:absolute;left:8%;bottom:30px;width:86px;height:86px;border-radius:50%;background:var(--cyan-text);color:#fff;
+  display:grid;place-content:center;text-align:center;font-size:.78rem;line-height:1.15;transform:rotate(-10deg);box-shadow:0 8px 20px rgba(10,102,127,.35)}
+.weg-stempel b{font-size:1.05rem}
+.mass .b1{width:62%;left:6%;top:30px;transform:rotate(-3deg)}
+.mass .b2{width:56%;right:5%;top:96px;transform:rotate(2.5deg)}
+.mass .b3{width:22%;left:40%;bottom:-40px;transform:rotate(-4deg);border-radius:18px;border:3px solid #2C3646}
+.mass:hover .b1{transform:rotate(-2deg) translateY(-4px)}
+.mass:hover .b2{transform:rotate(1.5deg) translateY(-6px)}
+.weg-inhalt{padding:28px 32px 30px;display:flex;flex-direction:column;flex:1}
+.weg-marke{display:inline-block;align-self:flex-start;margin:0 0 12px;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 11px;border-radius:999px}
+.fertig .weg-marke{background:var(--cyan-flaeche);color:var(--cyan-text)}
+.mass .weg-marke{background:rgba(255,255,255,.1);color:#fff}
+.wegkarte h3{font-size:1.75rem;line-height:1.2;margin:0 0 .25em;color:inherit}
+.weg-satz{margin:0 0 22px;font-size:1rem}
+.fertig .weg-satz{color:var(--grau)}
+.mass .weg-satz{color:rgba(255,255,255,.72)}
+.weg-schritte{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:s}
+.weg-schritte li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:.88rem;font-weight:500;position:relative}
+.weg-schritt-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.weg-schritt-ico .ico{width:20px;height:20px}
+.fertig .weg-schritt-ico{background:var(--cyan-flaeche);color:var(--cyan-text)}
+.mass .weg-schritt-ico{background:rgba(255,255,255,.1);color:#fff}
+.weg-knopf{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:.95rem;padding:12px 20px;border-radius:var(--r-knopf)}
+.weg-knopf .ico{width:18px;height:18px;transition:transform .2s}
+.wegkarte:hover .weg-knopf .ico{transform:translateX(4px)}
+.fertig .weg-knopf{background:var(--cyan-text);color:#fff}
+.mass .weg-knopf{background:#fff;color:var(--ink)}
+@media (max-width:900px){
+  .wege{grid-template-columns:minmax(0,1fr);gap:40px}
+  .wege-oder{top:auto;left:auto;bottom:auto;position:relative;transform:none;margin:-20px 0;justify-self:center}
+  .weg-buehne{height:240px}
+  .weg-inhalt{padding:24px 22px 24px}
+  .wegkarte h3{font-size:1.5rem}
+}
+/* Großes Programm (seit 11.12.2026 grafisch, gleiche Bausteine wie .wegkarte: .weg-stempel, .weg-marke, .weg-knopf) */
+.spot{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);border-radius:var(--r-karte);overflow:hidden;background:#fff;
+  text-decoration:none;color:inherit;box-shadow:var(--schatten);transition:transform .25s,box-shadow .25s}
+.spot:hover{transform:translateY(-4px);box-shadow:0 4px 8px rgba(20,25,34,.06),0 22px 48px rgba(20,25,34,.14)}
+.spot-buehne{position:relative;min-height:440px;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#DDF3F7 0%,#C6E8EF 45%,#A9DCE6 100%)}
+.spot-b{position:absolute;display:block;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(10,20,40,.22);transition:transform .35s}
+.spot-b img{display:block;width:100%;height:auto}
+.spot-b1{width:84%;left:6%;top:40px;transform:rotate(-1.5deg)}
+.spot-b2{width:52%;right:5%;top:50%;transform:rotate(2deg)}
+.spot-b3{width:56%;left:10%;bottom:34px;transform:rotate(-1deg);border-radius:14px}
+.spot:hover .spot-b1{transform:rotate(-.5deg) translateY(-4px)}
+.spot:hover .spot-b2{transform:rotate(1deg) translateY(-6px)}
+.spot .weg-stempel{left:auto;right:6%;bottom:auto;top:24px;transform:rotate(10deg)}
+.spot-inhalt{padding:36px 38px;display:flex;flex-direction:column}
+.spot-inhalt h3{font-size:1.9rem;line-height:1.15;margin:0 0 .3em}
+.spot-satz{color:var(--grau);margin:0 0 24px}
+.spot .weg-marke{background:var(--cyan-flaeche);color:var(--cyan-text)}
+.spot-kacheln{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.spot-kacheln li{display:flex;flex-direction:column;gap:9px;padding:14px 12px;border-radius:12px;background:#F3F7F9;font-size:.84rem;font-weight:500;line-height:1.3}
+.spot-kachel-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--cyan-flaeche);color:var(--cyan-text)}
+.spot-kachel-ico .ico{width:19px;height:19px}
+.spot-fuss{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.spot .weg-knopf{margin:0;background:var(--cyan-text);color:#fff}
+.spot:hover .weg-knopf .ico{transform:translateX(4px)}
+@media (max-width:900px){.spot{grid-template-columns:minmax(0,1fr)}.spot-buehne{min-height:300px}.spot-inhalt{padding:26px 22px}.spot-inhalt h3{font-size:1.55rem}}
+@media (max-width:480px){.spot-kacheln{grid-template-columns:repeat(2,1fr)}.spot-buehne{min-height:250px}}
 
