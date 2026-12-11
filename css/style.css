@@ -660,6 +660,7 @@ html:not(.held-js) .held-bild{display:none}
 .spot .weg-marke{background:var(--cyan-flaeche);color:var(--cyan-text)}
 .spot-kacheln{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .spot-kacheln li{display:flex;flex-direction:column;gap:9px;padding:14px 12px;border-radius:12px;background:#F3F7F9;font-size:.84rem;font-weight:500;line-height:1.3}
+.spot-kacheln li:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;align-items:center}
 .spot-kachel-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--cyan-flaeche);color:var(--cyan-text)}
 .spot-kachel-ico .ico{width:19px;height:19px}
 .spot-fuss{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
@@ -733,3 +734,30 @@ html:not(.held-js) .held-bild{display:none}
 @media (max-width:900px){.verlass{grid-template-columns:minmax(0,1fr)}.schritt-buehne{height:190px}}
 @media (max-width:560px){.mensch{grid-template-columns:minmax(0,1fr)}.mensch-foto{min-height:220px}.mensch-text{padding:24px 22px}}
 .mensch-symbol{position:absolute;left:10px;bottom:10px;font-size:.68rem;color:#fff;background:rgba(20,25,34,.55);padding:2px 8px;border-radius:999px}
+
+/* Funktionskarten zum Aufklappen (Programmseite, seit 11.12.2026) */
+.merkmale.funktionen{grid-template-columns:repeat(2,1fr);align-items:start}
+details.funktion{padding:0;transition:box-shadow .2s}
+details.funktion summary{list-style:none;cursor:pointer;padding:26px 26px 22px;display:block}
+details.funktion summary::-webkit-details-marker{display:none}
+details.funktion summary:focus-visible{outline:2px solid var(--cyan-text);outline-offset:-2px;border-radius:var(--r-karte)}
+.funktion-mehr{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.88rem;font-weight:500;color:var(--cyan-text)}
+.funktion-mehr::after{content:"+";font-size:1.25rem;font-weight:300;line-height:1;transition:transform .2s}
+details.funktion[open] .funktion-mehr::after{content:"–"}
+details.funktion:hover{box-shadow:0 10px 28px rgba(20,40,50,.12)}
+.funktion-lang{margin:0;padding:18px 26px 26px;border-top:1px solid var(--linie);font-size:.95rem;line-height:1.65;color:var(--ink)}
+@media (max-width:720px){.merkmale.funktionen{grid-template-columns:1fr}}
+
+/* Wie es dazu kam */
+.geschichte{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;padding:38px 40px;position:relative;overflow:hidden}
+.geschichte::before{content:"";position:absolute;left:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#FDECEF 0%,rgba(253,236,239,0) 70%);pointer-events:none}
+.geschichte-kopf{position:relative}
+.geschichte-kopf h2{margin-bottom:.8em}
+.geschichte-name{display:flex;align-items:center;gap:14px;margin:0;font-size:.9rem;color:var(--grau)}
+.geschichte-name img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:var(--schatten);flex:none}
+.geschichte-name b{display:block;color:var(--ink);font-weight:500}
+.geschichte-text p{margin:0 0 1em;line-height:1.7}
+.geschichte-text p:first-child::first-letter{float:left;font-size:3.1em;line-height:.9;padding:.06em .1em 0 0;color:var(--cyan-text);font-weight:600}
+.geschichte-text p:last-child{margin-bottom:0}
+@media (max-width:820px){.geschichte{grid-template-columns:1fr;gap:20px;padding:28px 24px}}
+@media (max-width:480px){.spot-kacheln li:last-child:nth-child(3n+1):nth-child(even){grid-column:auto;flex-direction:column;align-items:stretch}}
