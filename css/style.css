@@ -700,7 +700,21 @@ html:not(.held-js) .held-bild{display:none}
 .spot-fuss .shop-preis{font-size:2.3rem;line-height:1;letter-spacing:-.02em;display:flex;align-items:baseline;gap:.25em}
 .spot-fuss .preis-alt{font-size:.5em}
 .spot:hover .weg-knopf .ico{transform:translateX(4px)}
-@media (max-width:900px){.spot{grid-template-columns:minmax(0,1fr)}.spot-buehne{min-height:300px}.spot-inhalt{padding:26px 22px}.spot-inhalt h3{font-size:1.55rem}}
+/* Mehrere große Programme untereinander (seit 11.12.2026: Schnipsel und Übersetzer); der Übersetzer spiegelverkehrt */
+.spots{display:grid;gap:36px}
+.spot-uebersetzer{grid-template-columns:minmax(0,10fr) minmax(0,11fr)}
+.spot-uebersetzer .spot-buehne{order:2;background:radial-gradient(55% 45% at 8% 92%,rgba(240,128,150,.45) 0%,rgba(240,128,150,0) 70%),radial-gradient(90% 70% at 90% 0%,#EEF6FB 0%,#C9E2F0 50%,#9CC8E0 100%)}
+.spot-uebersetzer .spot-b1{width:100%;left:auto;right:-5%;top:17%;transform:rotateY(-14deg) rotateX(5deg) rotate(3deg);transform-origin:right center}
+.spot-uebersetzer .spot-b2{width:56%;right:auto;left:5%;top:auto;bottom:25%;transform:rotate(-2.5deg);border-radius:14px}
+.spot-uebersetzer .spot-b3{width:84%;left:auto;right:6%;bottom:7%;transform:rotate(1.5deg);border-radius:10px}
+.spot-uebersetzer:hover .spot-b1{transform:rotateY(-8deg) rotateX(3deg) rotate(1.5deg) translateY(-4px)}
+.spot-uebersetzer:hover .spot-b2{transform:rotate(-1deg) translateY(-6px)}
+.spot-uebersetzer:hover .spot-b3{transform:rotate(.5deg) translateY(-4px)}
+.spot-uebersetzer .weg-stempel{right:auto;left:6%;transform:rotate(-10deg)}
+.spot-uebersetzer .wb-tasten{left:auto;right:7%;transform:rotate(5deg)}
+.spot-uebersetzer .wb-farbe{left:auto;right:7%;top:auto;bottom:34%;transform:rotate(3deg);z-index:2}
+.wb-sprache{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#0E6F86;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.03em}
+@media (max-width:900px){.spot,.spot-uebersetzer{grid-template-columns:minmax(0,1fr)}.spot-uebersetzer .spot-buehne{order:0}.spot-buehne{min-height:300px}.spot-inhalt{padding:26px 22px}.spot-inhalt h3{font-size:1.55rem}}
 @media (max-width:480px){.spot-kacheln{grid-template-columns:repeat(2,1fr)}.spot-kacheln li:last-child:nth-child(odd){grid-column:span 2;flex-direction:row;align-items:center}.spot-buehne{min-height:250px}}
 
 
