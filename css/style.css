@@ -664,9 +664,11 @@ html:not(.held-js) .held-bild{display:none}
 .spot-kachel-ico .ico{width:19px;height:19px}
 .spot-fuss{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .spot .weg-knopf{margin:0;background:var(--cyan-text);color:#fff}
+.spot-fuss .shop-preis{font-size:2.3rem;line-height:1;letter-spacing:-.02em;display:flex;align-items:baseline;gap:.25em}
+.spot-fuss .preis-alt{font-size:.5em}
 .spot:hover .weg-knopf .ico{transform:translateX(4px)}
 @media (max-width:900px){.spot{grid-template-columns:minmax(0,1fr)}.spot-buehne{min-height:300px}.spot-inhalt{padding:26px 22px}.spot-inhalt h3{font-size:1.55rem}}
-@media (max-width:480px){.spot-kacheln{grid-template-columns:repeat(2,1fr)}.spot-buehne{min-height:250px}}
+@media (max-width:480px){.spot-kacheln{grid-template-columns:repeat(2,1fr)}.spot-kacheln li:last-child:nth-child(odd){grid-column:span 2;flex-direction:row;align-items:center}.spot-buehne{min-height:250px}}
 
 
 /* Earlybird-Sticker (seit 11.12.2026, bis Valentinstag 14.02.2027) */
@@ -687,3 +689,47 @@ html:not(.held-js) .held-bild{display:none}
 .sticker-box b{font-size:1.4rem}
 @media (max-width:900px){.sticker-held{right:6px;bottom:-26px;width:108px;height:108px}.sticker-held b{font-size:1.35rem}.sticker-box{right:8px;top:-44px}}
 @media (max-width:480px){.sticker-spot{width:108px;height:108px;bottom:16px}.sticker-spot b{font-size:1.3rem}}
+
+/* Kauf-Schritte mit Bildern und persönliche Karte (seit 11.12.2026: „sympathisch und nahbar statt IT-Firma“) */
+.schritte.mit-bild .schritt{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.schritte.mit-bild .schritt::before{position:absolute;z-index:2;top:14px;left:14px;margin:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.schritt-buehne{position:relative;height:210px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 100% at 20% 0%,#E4F4F8 0%,#C9E9F0 60%,#B4E0E9 100%)}
+.schritt:nth-child(2) .schritt-buehne{background:radial-gradient(120% 100% at 20% 0%,#FFF6E8 0%,#FBE7C8 60%,#F5DAB0 100%)}
+.schritt:nth-child(3) .schritt-buehne{background:radial-gradient(120% 100% at 20% 0%,#FDECEF 0%,#F8D7DE 60%,#F1C1CC 100%)}
+.schritt-text{padding:22px 26px 26px}
+.schritt-text h3{margin-top:0}
+.sb-fenster{width:84%;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(10,20,40,.2);transform:rotate(-2deg);transition:transform .3s}
+.sb-fenster img{display:block;width:100%;height:auto}
+.sb-chip{position:absolute;right:14px;bottom:14px;background:var(--cyan-text);color:#fff;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;transform:rotate(4deg)}
+.sb-rechnung{width:80%;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 10px 26px rgba(60,40,10,.18);transform:rotate(1.5deg);font-size:.74rem;line-height:1.3;transition:transform .3s}
+.sb-r-kopf{display:flex;align-items:center;gap:7px;border-bottom:1px solid #EEE;padding-bottom:7px;margin-bottom:7px}
+.sb-r-kopf span{font-weight:700;font-size:.85rem}.sb-r-kopf small{margin-left:auto;color:var(--grau)}
+.sb-r-zeile{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.sb-r-zeile small,.sb-r-fuss small{color:var(--grau)}
+.sb-r-zeile b{font-size:.95rem}
+.sb-r-fuss{display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed #DDD}
+.qr-deko{width:54px;height:54px;flex:none}
+.sb-mail{width:84%;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 10px 26px rgba(80,20,30,.16);transform:rotate(-1.5deg);font-size:.76rem;line-height:1.35;transition:transform .3s}
+.sb-m-kopf{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.sb-m-kopf b{display:block;font-size:.8rem}.sb-m-kopf small{display:block;color:var(--grau);font-size:.68rem}
+.sb-mail p{margin:0 0 8px}
+.sb-schluessel{font-family:ui-monospace,Consolas,monospace;font-size:.68rem;background:#F3F7F9;border-radius:6px;padding:5px 8px;color:var(--cyan-text);white-space:nowrap;overflow:hidden}
+.sb-avatar{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--cyan-text);color:#fff;font-weight:700;font-size:.85rem}
+.sb-avatar.gross{width:96px;height:96px;font-size:2.4rem}
+.schritt:hover .sb-fenster,.schritt:hover .sb-rechnung,.schritt:hover .sb-mail{transform:rotate(0) translateY(-3px)}
+
+.verlass{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:28px;align-items:stretch}
+.mensch{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:#fff;border-radius:var(--r-karte);overflow:hidden;box-shadow:var(--schatten)}
+.mensch-foto{position:relative;min-height:300px;background:radial-gradient(120% 100% at 30% 10%,#FDECEF 0%,#F1C1CC 100%)}
+.mensch-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.mensch-foto.leer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
+.mensch-text{padding:30px 30px 28px;display:flex;flex-direction:column;align-items:flex-start}
+.mensch-zitat{font-size:1.18rem;line-height:1.5;margin:4px 0 16px;color:var(--ink)}
+.mensch-name{font-weight:700;margin:0 0 18px}.mensch-name small{display:block;font-weight:400;color:var(--grau)}
+.mensch-text .btn{margin-top:auto}
+.verlass-liste{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.verlass-liste li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:var(--r-karte);padding:20px 22px;box-shadow:var(--schatten)}
+.verlass-liste li b{display:block;margin-bottom:3px}
+.verlass-liste li span{color:var(--grau);font-size:.94rem}.verlass-liste li span b{color:var(--ink);font-size:1rem}
+@media (max-width:900px){.verlass{grid-template-columns:minmax(0,1fr)}.schritt-buehne{height:190px}}
+@media (max-width:560px){.mensch{grid-template-columns:minmax(0,1fr)}.mensch-foto{min-height:220px}.mensch-text{padding:24px 22px}}
+.mensch-symbol{position:absolute;left:10px;bottom:10px;font-size:.68rem;color:#fff;background:rgba(20,25,34,.55);padding:2px 8px;border-radius:999px}
