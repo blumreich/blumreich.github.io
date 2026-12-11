@@ -584,12 +584,28 @@ html:not(.held-js) .held-bild{display:none}
   .nav .btn{margin:10px 0 0;justify-content:center}
 }
 
-/* Zwei Wege und großes Programm (10.12.2026) */
-.wege .weg{display:flex;flex-direction:column;gap:.2em;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
-.wege .weg:hover{transform:translateY(-2px)}
-.wege .weg .label{margin-bottom:.2em}
-.wege .weg .weiter{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;font-weight:500;color:var(--cyan-text);font-size:.93rem}
-.wege .weg .weiter .ico{width:18px;height:18px}
+/* Zwei Wege und großes Programm (10.12.2026). Achtung: .weg ist die Liste im Scroll-Hero, darum .wegkarte */
+.wege{align-items:stretch}
+.wegkarte{display:flex;flex-direction:column;padding:34px 34px 28px;text-decoration:none;color:inherit;border:1px solid var(--linie);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.wegkarte::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--cyan-text)}
+.wegkarte.mass::before{background:var(--ink)}
+.wegkarte:hover{transform:translateY(-3px);border-color:transparent;box-shadow:0 2px 4px rgba(20,25,34,.05),0 14px 34px rgba(20,25,34,.10)}
+.wegkarte-kopf{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.wegkarte-kopf .ico-box{margin:0}
+.wegkarte-kopf .label{margin:0}
+.wegkarte.mass .ico-box{background:#E8ECF2;color:var(--ink)}
+.wegkarte h3{font-size:1.4rem;line-height:1.3;margin:0 0 .45em}
+.wegkarte .wegkarte-text{margin:0 0 1.1em}
+.wegkarte .haken{margin:0 0 1.4em}
+.wegkarte-beispiele{margin-top:auto;padding-top:18px;border-top:1px solid var(--linie)}
+.wegkarte-beispiele small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grau);margin-bottom:10px}
+.wegkarte-beispiele div{display:flex;flex-wrap:wrap;gap:6px}
+.wegkarte-beispiele span{font-size:.84rem;padding:4px 11px;border-radius:999px;background:#EEF1F5;color:var(--ink)}
+.wegkarte.fertig .wegkarte-beispiele span{background:var(--cyan-flaeche);color:var(--cyan-text)}
+.wegkarte .weiter{margin-top:22px;display:flex;align-items:center;gap:8px;font-weight:500;color:var(--cyan-text)}
+.wegkarte .weiter .ico{width:18px;height:18px;transition:transform .2s}
+.wegkarte:hover .weiter .ico{transform:translateX(4px)}
+@media (max-width:720px){.wegkarte{padding:26px 22px 22px}.wegkarte h3{font-size:1.25rem}}
 .spot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding:36px}
 .spot h3{font-size:1.6rem;margin:.4em 0 .3em}
 .spot .haken{margin:1em 0 1.2em}
