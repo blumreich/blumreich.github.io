@@ -555,6 +555,9 @@ html:not(.held-js) .held-bild{display:none}
 .preis-box .label{margin-bottom:.3em}
 .preis-gross{font-size:2.3rem;font-weight:700;line-height:1.1;margin:0 0 .3em;color:var(--ink)}
 .preis-zusatz{font-size:.82rem;color:var(--grau);margin:0}
+.preis-alt{color:var(--grau);font-weight:500;font-size:.72em;margin-right:.15em;text-decoration-thickness:2px}
+.preis-neu{color:var(--cyan-text)}
+.preis-einf{display:inline-block;font-size:.8rem;font-weight:600;color:var(--cyan-text);background:var(--cyan-flaeche);border-radius:999px;padding:3px 11px;margin:0 0 .6em}
 .preis-box .haken{margin:0}
 .preis-knoepfe{display:flex;flex-direction:column;gap:10px}
 .preis-knoepfe .btn{justify-content:center}
