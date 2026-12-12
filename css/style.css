@@ -828,3 +828,14 @@ details.funktion:hover{box-shadow:0 10px 28px rgba(20,40,50,.12)}
 @media (prefers-reduced-motion:reduce){.weg-app{transition:none}}
 .fertig .weg-apps{padding-right:clamp(70px,20%,120px)}
 @media (max-width:600px){.fertig .weg-stempel{top:auto;bottom:14px;right:4%;width:72px;height:72px;font-size:.68rem}.fertig .weg-stempel b{font-size:.92rem}}
+
+/* Sprachpakete fürs Vokabelheft (Download-Bereich, seit 12.12.2026) */
+.sprachpakete{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.sprachpaket{display:flex;flex-direction:column;gap:14px}
+.sprachpaket p{margin:0;color:var(--grau)}
+.sp-kopf{display:flex;align-items:center;gap:14px}
+.sp-kopf h3{margin:0}
+.sp-kopf .klein{margin:.1em 0 0}
+.sp-kuerzel{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:.95rem;letter-spacing:.04em;flex:none}
+.sp-preis{margin-left:auto;white-space:nowrap;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--cyan-flaeche);color:var(--cyan-text)}
+.sp-fuss{margin-top:auto}
