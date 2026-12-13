@@ -642,6 +642,8 @@ html:not(.held-js) .held-bild{display:none}
 .fertig .weg-satz{color:var(--grau)}
 .mass .weg-satz{color:rgba(255,255,255,.72)}
 .weg-schritte{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:s}
+.fertig .weg-schritte{grid-template-columns:repeat(4,1fr)}
+@media (max-width:480px){.fertig .weg-schritte{grid-template-columns:repeat(2,1fr);row-gap:16px}}
 .weg-schritte li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:.88rem;font-weight:500;position:relative}
 .weg-schritt-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
 .weg-schritt-ico .ico{width:20px;height:20px}
