@@ -704,6 +704,7 @@ html:not(.held-js) .held-bild{display:none}
 .spot:hover .weg-knopf .ico{transform:translateX(4px)}
 /* Mehrere große Programme untereinander (seit 11.12.2026: Schnipsel und Übersetzer); der Übersetzer spiegelverkehrt */
 .spots{display:grid;gap:36px}
+.spot[hidden]{display:none}
 .spot-uebersetzer{grid-template-columns:minmax(0,10fr) minmax(0,11fr)}
 .spot-uebersetzer .spot-buehne{order:2;background:radial-gradient(55% 45% at 8% 92%,rgba(240,128,150,.45) 0%,rgba(240,128,150,0) 70%),radial-gradient(90% 70% at 90% 0%,#EEF6FB 0%,#C9E2F0 50%,#9CC8E0 100%)}
 .spot-uebersetzer .spot-b1{width:100%;left:auto;right:-5%;top:17%;transform:rotateY(-14deg) rotateX(5deg) rotate(3deg);transform-origin:right center}
