@@ -111,6 +111,7 @@ section.eng{padding:56px 0}
 .produkt .weiter{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;font-weight:500;color:var(--cyan-text);font-size:.93rem}
 .produkt .weiter .ico{width:18px;height:18px;transition:transform .2s}
 .produkt:hover .weiter .ico{transform:translateX(4px)}
+.innenlink{color:var(--cyan-text);text-decoration:underline;text-underline-offset:2px;cursor:pointer}.innenlink:hover{text-decoration-thickness:2px}
 
 /* Schritte */
 .schritte{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}

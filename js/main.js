@@ -34,3 +34,17 @@
     rechne();
   });
 })();
+
+/* Link innerhalb einer Karte (die Karte ist selbst ein Link, verschachtelte <a> sind
+   in HTML nicht erlaubt): <span class="innenlink" data-href="…"> öffnet die Adresse in einem neuen Tab. */
+(function () {
+  function oeffne(e) {
+    var s = e.target.closest && e.target.closest('.innenlink[data-href]');
+    if (!s) return;
+    if (e.type === 'keydown' && e.key !== 'Enter') return;
+    e.preventDefault(); e.stopPropagation();
+    window.open(s.getAttribute('data-href'), '_blank', 'noopener');
+  }
+  document.addEventListener('click', oeffne, true);
+  document.addEventListener('keydown', oeffne, true);
+})();
