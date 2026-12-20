@@ -104,7 +104,7 @@
     app.innerHTML =
       '<div class="zi-screen">'+
       '<p class="zi-klein">Schritt 1 von 2</p>'+
-      '<h2>Welche Zettel und Listen gibt es bei dir?</h2>'+
+      '<h2>Welche Zettel und Listen gibt es bei Dir?</h2>'+
       '<p class="zi-text">Tipp alle an, die jemand regelmäßig in die Hand nimmt. Drei bis sechs reichen.</p>'+
       '<div class="zi-chips">'+ alle.map(function(n){
         return '<button type="button" class="zi-chip" aria-pressed="'+(finde(n)>=0)+'" data-n="'+esc(n)+'">'+esc(n)+'</button>'; }).join("") +'</div>'+
@@ -202,7 +202,7 @@
     var teuer = l.filter(function(z){ return stufe(jahr(z,true))<3; });
     var kern = stufe(topJ)===1 ? 'Am meisten bringt der Zettel <strong>„'+esc(top.name)+'“</strong>.'
              : stufe(topJ)===2 ? 'Nichts brennt, aber <strong>„'+esc(top.name)+'“</strong> lohnt einen zweiten Blick.'
-             : 'Ehrlich: Deine Zettel machen ihren Job gut. Da musst du nichts digitalisieren.';
+             : 'Ehrlich: Deine Zettel machen ihren Job gut. Da musst Du nichts digitalisieren.';
     app.innerHTML =
       '<div class="zi-screen">'+
       '<div class="zi-geschafft"><div class="zi-haken"></div>'+
@@ -210,7 +210,7 @@
         (S.dauer ? '<span class="zi-zeit">Gebraucht: '+dauerText(S.dauer)+'</span>' : '')+
         '<p class="zi-text">'+kern+'</p></div>'+
       '<div class="zi-ersparnis">'+
-        '<p class="zi-ueber">Mit einfachen digitalen Werkzeugen könntest du dir etwa sparen:</p>'+
+        '<p class="zi-ueber">Mit einfachen digitalen Werkzeugen könntest Du Dir etwa sparen:</p>'+
         '<div class="zi-kacheln">'+
           '<div class="zi-kachel"><small>pro Tag</small><b>'+zeitText(sp/WOCHEN_JAHR/TAGE_WOCHE)+'</b></div>'+
           '<div class="zi-kachel"><small>pro Woche</small><b>'+zeitText(sp/WOCHEN_JAHR)+'</b></div>'+
@@ -218,26 +218,26 @@
           '<div class="zi-kachel zi-jahr"><small>pro Jahr</small><b>'+zeitText(sp)+'</b></div>'+
         '</div>'+
         '<p class="zi-heute">Heute stecken in diesen Zetteln etwa '+zeitText(heute)+' im Jahr.</p>'+
-        '<label class="zi-euro">Was kostet dich eine Arbeitsstunde? <span><input class="zi-satz" inputmode="decimal" placeholder="z. B. 55" value="'+esc(S.satz)+'"> €</span> <output></output></label>'+
+        '<label class="zi-euro">Was kostet Dich eine Arbeitsstunde? <span><input class="zi-satz" inputmode="decimal" placeholder="z. B. 55" value="'+esc(S.satz)+'"> €</span> <output></output></label>'+
       '</div>'+
       '<div class="zi-liste">'+ l.map(function(z){
         var j = jahr(z,true), s = stufe(j);
         return '<div class="zi-zeile zi-st'+s+'"><span class="zi-name">'+esc(z.name)+'</span><span class="zi-wert">'+zeitText(j)+' / Jahr</span>'+
                '<span class="zi-balken"><i style="width:'+Math.max(2, j/max*100)+'%"></i></span><span class="zi-stufe">'+STUFE_TEXT[s]+'</span></div>'; }).join("") +
         '<details><summary>So rechnen wir</summary>'+
-          '<p>Grobe Schätzung aus deinen Angaben, keine Zusage. Gerechnet mit '+WOCHEN_JAHR+' Arbeitswochen im Jahr und '+TAGE_WOCHE+' Arbeitstagen pro Woche. Ein Teil der Arbeit bleibt auch digital, deshalb zählt nur dieser Anteil als Ersparnis:</p>'+
+          '<p>Grobe Schätzung aus Deinen Angaben, keine Zusage. Gerechnet mit '+WOCHEN_JAHR+' Arbeitswochen im Jahr und '+TAGE_WOCHE+' Arbeitstagen pro Woche. Ein Teil der Arbeit bleibt auch digital, deshalb zählt nur dieser Anteil als Ersparnis:</p>'+
           '<ul>'+ SCHRITTE.map(function(x){ return '<li>'+x.t+': '+Math.round(x.f*100)+' %</li>'; }).join("") +'</ul>'+
         '</details>'+
       '</div>'+
       (teuer.length ?
       '<div class="zi-check"><h2>Der <span>Zettel-Check</span></h2>'+
-        '<p>Schauen wir uns '+(teuer.length===1?'diesen Zettel':'deine '+['','','zwei','drei'][Math.min(3,teuer.length)]+' teuersten Zettel')+' gemeinsam an? Dann wird aus der Schätzung eine echte Zahl.</p>'+
-        '<ul><li>etwa 45 Minuten, kostenlos</li><li>bei dir im Betrieb oder per Video</li><li>du erklärst deinen Ablauf, ich höre zu</li><li>danach bekommst du eine Seite: So sähe das als einfaches Programm aus</li></ul>'+
+        '<p>Schauen wir uns '+(teuer.length===1?'diesen Zettel':'Deine '+['','','zwei','drei'][Math.min(3,teuer.length)]+' teuersten Zettel')+' gemeinsam an? Dann wird aus der Schätzung eine echte Zahl.</p>'+
+        '<ul><li>etwa 45 Minuten, kostenlos</li><li>bei Dir im Betrieb oder per Video</li><li>Du erklärst Deinen Ablauf, ich höre zu</li><li>danach bekommst Du eine Seite: So sähe das als einfaches Programm aus</li></ul>'+
         '<button class="zi-knopf zi-anfragen" type="button">Zettel-Check anfragen</button>'+
         '<button class="zi-knopf zi-zweit zi-kopieren" type="button">Ergebnis kopieren</button>'+
       '</div>'
       : '<button class="zi-knopf zi-zweit zi-kopieren" type="button">Ergebnis kopieren</button>')+
-      '<p class="zi-privat">Deine Antworten bleiben auf deinem Gerät. Eine E-Mail geht nur raus, wenn du sie selbst absendest.</p>'+
+      '<p class="zi-privat">Deine Antworten bleiben auf Deinem Gerät. Eine E-Mail geht nur raus, wenn Du sie selbst absendest.</p>'+
       '<button class="zi-neu" type="button">Nochmal von vorne</button>'+
       '</div>';
 
