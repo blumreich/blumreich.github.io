@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>BLUMREICH Teleprompter</title>
+<meta name="description" content="Skript schreiben, Telefon unter das Glas legen, ablesen. Läuft offline, alles bleibt auf dem Gerät.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#141922">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- Zettel: das Skript -->
+<div id="ansicht-zettel" class="ansicht">
+  <header class="kopf">
+    <img src="icons/icon.svg" alt="" width="36" height="36">
+    <h1><span>BLUMREICH</span>Teleprompter</h1>
+    <button class="icon-btn" id="btn-skripte" type="button" aria-label="Alle Skripte">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11v14H8zM5 7v14h11"/><path d="M11 7.5h5M11 11h5"/></svg></button>
+    <button class="icon-btn" id="btn-einstellungen" type="button" aria-label="Einstellungen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+  </header>
+  <main class="blatt">
+    <textarea id="text" aria-label="Dein Skript" placeholder="Schreib hier, was Du sagen willst …" spellcheck="true"></textarea>
+  </main>
+  <footer class="leiste">
+    <p id="umfang" class="umfang"></p>
+    <button class="btn haupt" id="btn-start" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="voll"><path d="M7 4l13 8-13 8z"/></svg>Starten</button>
+    <button class="btn leise" id="btn-weiter" type="button" hidden>Weiter, wo Du warst</button>
+  </footer>
+</div>
+
+<!-- Einstellungen -->
+<div id="ansicht-einstellungen" class="ansicht" hidden>
+  <header class="kopf">
+    <button class="icon-btn" id="btn-zurueck" type="button" aria-label="Zurück zum Skript">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 class="nur">Einstellungen</h1>
+  </header>
+  <main class="inhalt">
+    <section>
+      <h2>Lage unter dem Glas</h2>
+      <p>Wohin zeigt die Oberkante des Telefons (dort, wo die Selfie-Kamera ist)?</p>
+      <div class="lagen" id="lagen" role="radiogroup" aria-label="Oberkante des Telefons zeigt"></div>
+
+      <div class="vorschau">
+        <figure><div class="mini" id="mini-telefon"></div><figcaption>Am Telefon</figcaption></figure>
+        <figure><div class="mini glas" id="mini-glas"></div><figcaption>Im Glas, wie Du es siehst</figcaption></figure>
+      </div>
+      <p class="urteil" id="urteil" aria-live="polite"></p>
+      <button class="btn leise breit" id="btn-testbild" type="button">Testbild im Glas zeigen</button>
+
+      <details>
+        <summary>Von Hand drehen und spiegeln</summary>
+        <p class="feldname" id="l-drehung">Drehung im Uhrzeigersinn</p>
+        <div class="segmente" id="drehung" role="radiogroup" aria-labelledby="l-drehung">
+          <button type="button" role="radio" data-w="0">0°</button><button type="button" role="radio" data-w="90">90°</button><button type="button" role="radio" data-w="180">180°</button><button type="button" role="radio" data-w="270">270°</button>
+        </div>
+        <label class="schalter"><span>Waagrecht spiegeln<small>links und rechts vertauscht</small></span><input type="checkbox" role="switch" id="spiegelX"></label>
+        <label class="schalter"><span>Senkrecht spiegeln<small>oben und unten vertauscht</small></span><input type="checkbox" role="switch" id="spiegelY"></label>
+      </details>
+    </section>
+
+    <section>
+      <h2>Lauf</h2>
+      <label class="regler"><span>Tempo <output id="o-tempo"></output></span><input type="range" id="tempo" min="40" max="260" step="5"></label>
+      <p class="klein">Ruhig gesprochen sind es 110 bis 130 Wörter in der Minute.</p>
+      <p class="feldname" id="l-countdown">Countdown vor dem Start</p>
+      <div class="segmente" id="countdown" role="radiogroup" aria-labelledby="l-countdown">
+        <button type="button" role="radio" data-w="0">Aus</button><button type="button" role="radio" data-w="3">3 s</button><button type="button" role="radio" data-w="5">5 s</button><button type="button" role="radio" data-w="10">10 s</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schrift</h2>
+      <label class="regler"><span>Schriftgröße <output id="o-groesse"></output></span><input type="range" id="groesse" min="20" max="120" step="2"></label>
+      <label class="regler"><span>Zeilenabstand <output id="o-zeile"></output></span><input type="range" id="zeile" min="1" max="2.2" step="0.05"></label>
+      <label class="regler"><span>Seitenrand <output id="o-rand"></output></span><input type="range" id="rand" min="0" max="35" step="1"></label>
+    </section>
+
+    <section>
+      <h2>So bedienst Du den Lauf</h2>
+      <dl class="griffe">
+        <dt>Antippen</dt><dd>Start und Pause</dd>
+        <dt>In Leserichtung wischen</dt><dd>schneller; zurück wischen: langsamer</dd>
+        <dt>Text schieben</dt><dd>vor und zurück, auch während er läuft</dd>
+        <dt>Bluetooth-Taste oder Presenter</dt><dd>Leertaste oder Bild ab: Start und Pause. Pfeil hoch und runter: Tempo</dd>
+      </dl>
+      <p class="klein">Während des Laufs ist nur der Text zu sehen. Die Knöpfe kommen erst, wenn Du pausierst.</p>
+    </section>
+
+    <section>
+      <h2>App</h2>
+      <p id="install-text"></p>
+      <button class="btn leise breit" id="btn-install" type="button" hidden>App installieren</button>
+      <p class="klein">Skripte und Einstellungen liegen nur auf diesem Gerät. Kein Konto, kein Tracking, keine fremden Server. Löschst Du in Chrome die Websitedaten, sind auch die Skripte weg.</p>
+      <p class="klein" id="fassung"></p>
+    </section>
+  </main>
+</div>
+
+<!-- Skripte -->
+<dialog id="dlg-skripte" aria-labelledby="skripte-titel">
+  <div class="dlg-kopf"><h2 id="skripte-titel">Deine Skripte</h2>
+    <button class="icon-btn dunkel" id="btn-skripte-zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ul id="liste"></ul>
+  <button class="btn haupt breit" id="btn-neu" type="button">Neues Skript</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button" hidden></button></div>
+
+<!-- Bühne: der laufende Text -->
+<div id="buehne" hidden>
+  <div id="spiegel" class="flaeche"><div id="lauf"></div><div id="zahl" hidden></div><div id="hinweis" hidden></div></div>
+  <div id="direkt" class="flaeche">
+    <div id="tafel">
+      <p id="tafel-text"></p>
+      <div class="tafel-reihe">
+        <button type="button" data-tun="anfang">Anfang</button>
+        <button type="button" data-tun="langsamer" aria-label="Langsamer">−</button>
+        <span id="tafel-tempo"></span>
+        <button type="button" data-tun="schneller" aria-label="Schneller">+</button>
+        <button type="button" data-tun="ende">Schließen</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Testbild -->
+<div id="test" hidden>
+  <div id="test-flaeche"><div id="test-bild">
+    <b class="t-oben">oben</b><b class="t-links">links</b><b class="t-rechts">rechts</b><b class="t-unten">unten</b>
+    <p>Kannst Du das<br>im Glas lesen?</p></div></div>
+  <div class="test-leiste">
+    <button type="button" id="test-drehen">Drehen</button>
+    <button type="button" id="test-spiegeln">Spiegeln</button>
+    <button type="button" id="test-passt">Passt</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
