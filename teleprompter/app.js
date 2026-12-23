@@ -7,12 +7,12 @@
      Das ist eine senkrechte Spiegelung aus Deiner Sicht.
    - lage = wohin die Oberkante des Telefons zeigt: 0 Kamera, 90 rechts, 180 zu Dir, 270 links. */
 "use strict";
-const FASSUNG = "1.1.0";
+const FASSUNG = "1.2.0";
 const SPEICHER = "blumreich-teleprompter-v1";
 const $ = id => document.getElementById(id);
 const mod360 = w => ((w % 360) + 360) % 360;
 
-const VORGABE = { lage: 270, drehung: 270, spiegelX: true, spiegelY: false, tempo: 120, countdown: 5, schrift: "poppins", groesse: 44, zeile: 1.35, rand: 10 };
+const VORGABE = { lage: 270, drehung: 270, spiegelX: true, spiegelY: false, tempo: 120, countdown: 5, lesehoehe: 38, schrift: "poppins", fett: false, farbe: "weiss", groesse: 44, zeile: 1.35, rand: 10 };
 /* Außer Poppins kommen alle Schriften vom Telefon selbst (Android: Roboto, Roboto Condensed, Noto Serif), darum kein Nachladen */
 const SCHRIFTEN = {
   poppins: 'Poppins,sans-serif',
@@ -20,6 +20,7 @@ const SCHRIFTEN = {
   schmal: '"Roboto Condensed",sans-serif-condensed,"Arial Narrow",sans-serif',
   buch: '"Noto Serif",Georgia,serif'
 };
+const FARBEN = { weiss: "#FFFFFF", gelb: "#FFE14D", gruen: "#7DF58C", orange: "#FFB04D" };
 const BEISPIEL = "Hallo und schön, dass Du da bist.\n\nDas ist ein Beispieltext. Leg das Telefon unter das Glas und tippe auf den Bildschirm, dann läuft er los.\n\nEine leere Zeile gibt Dir eine kurze Pause zum Atmen.\n\nIst der Text zu schnell, wisch gegen die Leserichtung. Ist er zu langsam, wisch mit ihr.\n\nWenn alles passt, leg oben über das Zettel-Symbol ein neues Skript an und schreib Deinen eigenen Text.";
 
 /* ---------- Speichern ---------- */
@@ -38,6 +39,8 @@ function laden() {
   const e = Object.assign({}, VORGABE);
   for (const k in VORGABE) if (d.einstellungen && typeof d.einstellungen[k] === typeof VORGABE[k]) e[k] = d.einstellungen[k];
   if (!Object.hasOwn(SCHRIFTEN, e.schrift)) e.schrift = VORGABE.schrift;
+  if (!Object.hasOwn(FARBEN, e.farbe)) e.farbe = VORGABE.farbe;
+  e.lesehoehe = Math.min(75, Math.max(15, e.lesehoehe));
   return { skripte, aktiv: skripte.some(s => s.id === d.aktiv) ? d.aktiv : skripte[0].id, einstellungen: e };
 }
 function sichern() {
@@ -68,10 +71,15 @@ function textFuellen(el, text) {
 }
 function schriftSetzen(el, breite) {
   el.style.fontFamily = SCHRIFTEN[E().schrift];
+  el.style.fontWeight = E().fett ? 700 : 500;
+  el.style.color = FARBEN[E().farbe];
   el.style.fontSize = E().groesse + "px";
   el.style.lineHeight = E().zeile;
   el.style.padding = "0 " + Math.round(breite * E().rand / 100) + "px";
 }
+
+/* Oberkante der Zeile, die gerade gelesen wird: ihre Mitte steht auf der eingestellten Lesehöhe */
+const leseOben = hoehe => hoehe * E().lesehoehe / 100 - E().groesse * E().zeile / 2;
 
 /* ---------- Drehen und Spiegeln ---------- */
 /* Dreht Android die Seite trotz Sperre mit, wird das hier herausgerechnet. */
@@ -181,7 +189,7 @@ function wahl(gruppe, setzen) {
   for (const b of $(gruppe).children) b.addEventListener("click", () => { setzen(wert(b)); geaendert(); });
 }
 /* Pfeiltasten in Auswahlgruppen */
-for (const g of ["lagen", "drehung", "countdown", "schrift"]) $(g).addEventListener("keydown", e => {
+for (const g of ["lagen", "drehung", "countdown", "schrift", "farbe"]) $(g).addEventListener("keydown", e => {
   const schritt = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], k = [...$(g).children], i = k.indexOf(document.activeElement);
   if (!schritt || i < 0) return;
   e.preventDefault(); const n = k[(i + schritt + k.length) % k.length]; n.focus(); n.click();
@@ -189,16 +197,18 @@ for (const g of ["lagen", "drehung", "countdown", "schrift"]) $(g).addEventListe
 wahl("drehung", w => { E().drehung = w; });
 wahl("countdown", w => { E().countdown = w; });
 wahl("schrift", w => { E().schrift = w; });
-for (const k of ["spiegelX", "spiegelY"]) $(k).onchange = () => { E()[k] = $(k).checked; geaendert(); };
-for (const k of ["tempo", "groesse", "zeile", "rand"]) $(k).oninput = () => { E()[k] = +$(k).value; geaendert(); };
+wahl("farbe", w => { E().farbe = w; });
+for (const k of ["spiegelX", "spiegelY", "fett"]) $(k).onchange = () => { E()[k] = $(k).checked; geaendert(); };
+for (const k of ["tempo", "lesehoehe", "groesse", "zeile", "rand"]) $(k).oninput = () => { E()[k] = +$(k).value; geaendert(); };
 function geaendert() { merken(); einstellungenZeigen(); }
 
 function einstellungenZeigen() {
   const e = E();
-  for (const [g, w] of [["lagen", e.lage], ["drehung", e.drehung], ["countdown", e.countdown], ["schrift", e.schrift]])
+  for (const [g, w] of [["lagen", e.lage], ["drehung", e.drehung], ["countdown", e.countdown], ["schrift", e.schrift], ["farbe", e.farbe]])
     for (const b of $(g).children) { const an = wert(b) === w; b.setAttribute("aria-checked", an); b.tabIndex = an ? 0 : -1; }
-  $("spiegelX").checked = e.spiegelX; $("spiegelY").checked = e.spiegelY;
-  for (const k of ["tempo", "groesse", "zeile", "rand"]) $(k).value = e[k];
+  $("spiegelX").checked = e.spiegelX; $("spiegelY").checked = e.spiegelY; $("fett").checked = e.fett;
+  $("o-lesehoehe").textContent = e.lesehoehe + " % von oben";
+  for (const k of ["tempo", "lesehoehe", "groesse", "zeile", "rand"]) $(k).value = e[k];
   $("o-tempo").textContent = e.tempo + " Wörter/Minute";
   $("o-groesse").textContent = e.groesse;
   $("o-zeile").textContent = e.zeile.toFixed(2).replace(".", ",");
@@ -217,7 +227,9 @@ function vorschauZeigen() {
     const m = flaecheLegen(f, w, h, E().drehung, spiegelung());
     textFuellen(t, skript().text.trim() ? skript().text.slice(0, 600) : BEISPIEL);
     schriftSetzen(t, m.b);
-    t.style.top = E().groesse * .3 + "px";
+    t.style.top = leseOben(m.h) + "px";
+    const linie = document.createElement("div"); linie.className = "leselinie";
+    linie.style.top = leseOben(m.h) + E().groesse * E().zeile + "px"; f.append(linie);
   }
   const g = glasMatrix(), gut = g.a === 1 && g.d === 1;
   $("urteil").className = "urteil " + (gut ? "gut" : "schlecht");
@@ -258,7 +270,6 @@ function vollbildAus() {
 }
 
 /* ---------- Bühne ---------- */
-const LESEHOEHE = .38;        // so weit unter der Oberkante steht die Zeile, die gerade gelesen wird
 let zustand = "zu";           // zu, bereit, zaehlt, laeuft, pause, ende
 let pos = 0, weg = 0, pxJeSek = 0, bild = 0, letzte = 0, countUhr = 0, zieht = false;
 
@@ -278,7 +289,11 @@ function buehneMessen() {
   flaecheLegen($("direkt"), innerWidth, innerHeight, direktWinkel() - schirmWinkel());
   const l = $("lauf");
   schriftSetzen(l, m.b);
-  l.style.top = m.h * LESEHOEHE - E().groesse * E().zeile / 2 + "px";
+  l.style.top = leseOben(m.h) + "px";
+  $("zahl").style.color = FARBEN[E().farbe];
+  // Die Knöpfe liegen an Deiner Kante, das ist im Glas oben. Stehen sie dort der Lesezeile im Weg, wandern sie hinüber.
+  const imGlas = E().spiegelX !== E().spiegelY;
+  $("tafel").className = (imGlas ? E().lesehoehe < 38 : E().lesehoehe > 62) ? "drueben" : "";
   weg = Math.max(0, l.offsetHeight - E().groesse * E().zeile);
   pos = anteil * weg;
   tempoRechnen(); posZeigen();
@@ -329,6 +344,7 @@ function antippen() {
   else if (zustand === "ende") anfang();
 }
 function anfang() { pos = 0; posZeigen(); zustandSetzen("bereit"); }
+function leseAendern(d) { E().lesehoehe = Math.min(75, Math.max(15, E().lesehoehe + d)); merken(); buehneMessen(); }
 let hinweisUhr = 0;
 function tempoAendern(d) {
   E().tempo = Math.min(260, Math.max(40, E().tempo + d)); merken(); tempoRechnen();
@@ -374,7 +390,7 @@ $("buehne").addEventListener("contextmenu", e => e.preventDefault());
 $("tafel").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   b.blur();
-  ({ anfang, langsamer: () => tempoAendern(-5), schneller: () => tempoAendern(5), ende: () => history.back() })[b.dataset.tun]();
+  ({ anfang, langsamer: () => tempoAendern(-5), schneller: () => tempoAendern(5), hoeher: () => leseAendern(-3), tiefer: () => leseAendern(3), ende: () => history.back() })[b.dataset.tun]();
 });
 document.addEventListener("keydown", e => {
   if (zustand === "zu" || (e.target.closest && e.target.closest("#tafel button") && (e.key === " " || e.key === "Enter"))) return;

@@ -55,6 +55,8 @@
         <figure><div class="mini glas" id="mini-glas"></div><figcaption>Im Glas, wie Du es siehst</figcaption></figure>
       </div>
       <p class="urteil" id="urteil" aria-live="polite"></p>
+      <label class="regler"><span>Lesehöhe im Glas <output id="o-lesehoehe"></output></span><input type="range" id="lesehoehe" min="15" max="75" step="1"></label>
+      <p class="klein">Die Zeile über der blauen Linie liest Du gerade. Leg sie vor das Objektiv, dann schaust Du beim Lesen in die Kamera. In der Pause geht das auch mit den Pfeilen.</p>
       <button class="btn leise breit" id="btn-testbild" type="button">Testbild im Glas zeigen</button>
 
       <details>
@@ -84,6 +86,11 @@
       <div class="segmente" id="schrift" role="radiogroup" aria-labelledby="l-schrift">
         <button type="button" role="radio" data-w="poppins">Poppins</button><button type="button" role="radio" data-w="schlicht">Schlicht</button><button type="button" role="radio" data-w="schmal">Schmal</button><button type="button" role="radio" data-w="buch">Buch</button>
       </div>
+      <p class="feldname" id="l-farbe">Schriftfarbe</p>
+      <div class="segmente farben" id="farbe" role="radiogroup" aria-labelledby="l-farbe">
+        <button type="button" role="radio" data-w="weiss">Weiß</button><button type="button" role="radio" data-w="gelb">Gelb</button><button type="button" role="radio" data-w="gruen">Grün</button><button type="button" role="radio" data-w="orange">Orange</button>
+      </div>
+      <label class="schalter"><span>Fette Schrift</span><input type="checkbox" role="switch" id="fett"></label>
       <div class="probe"><div id="probe">So steht Dein Text im Lauf, in echter Größe.</div></div>
       <label class="regler"><span>Schriftgröße <output id="o-groesse"></output></span><input type="range" id="groesse" min="20" max="120" step="2"></label>
       <label class="regler"><span>Zeilenabstand <output id="o-zeile"></output></span><input type="range" id="zeile" min="1" max="2.2" step="0.05"></label>
@@ -132,6 +139,8 @@
         <button type="button" data-tun="langsamer" aria-label="Langsamer">−</button>
         <span id="tafel-tempo"></span>
         <button type="button" data-tun="schneller" aria-label="Schneller">+</button>
+        <button type="button" data-tun="hoeher" aria-label="Lesezeile im Glas höher">↑</button>
+        <button type="button" data-tun="tiefer" aria-label="Lesezeile im Glas tiefer">↓</button>
         <button type="button" data-tun="ende">Schließen</button>
       </div>
     </div>

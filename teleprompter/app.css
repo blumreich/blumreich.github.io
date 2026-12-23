@@ -73,6 +73,10 @@ details[open] summary::before{transform:rotate(45deg)}
 .segmente{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#DDE3EC;border-radius:12px;padding:4px}
 .segmente button{border:0;background:none;min-height:44px;border-radius:9px;font-weight:500}
 .segmente button[aria-checked=true]{background:var(--card);color:var(--cyan-text);box-shadow:0 1px 3px rgba(20,25,34,.18)}
+.farben button::before{content:"";display:block;width:26px;height:14px;border-radius:4px;margin:0 auto 2px;background:var(--f);outline:3px solid #141922;outline-offset:0}
+.farben button{padding:9px 0 5px;--f:#fff}
+.farben [data-w=gelb]{--f:#FFE14D}.farben [data-w=gruen]{--f:#7DF58C}.farben [data-w=orange]{--f:#FFB04D}
+.leselinie{position:absolute;left:0;right:0;height:8px;background:var(--cyan-hell)}
 .schalter{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;font-weight:500}
 .schalter small{display:block;font-weight:400;font-size:.875rem;color:var(--grau)}
 .schalter input{appearance:none;width:52px;height:30px;border-radius:15px;background:var(--rand);position:relative;margin:0;flex:none;transition:background .15s}
@@ -84,7 +88,7 @@ details[open] summary::before{transform:rotate(45deg)}
 .regler output{color:var(--cyan-text);font-variant-numeric:tabular-nums}
 .regler input{width:100%;height:44px;margin:0;accent-color:var(--cyan)}
 .probe{background:#000;color:#fff;border-radius:12px;height:170px;padding:12px 0;margin:12px 0;overflow:hidden}
-#probe{font-weight:500;overflow-wrap:break-word}
+#probe{overflow-wrap:break-word}
 .griffe{margin:0 0 12px}
 .griffe dt{font-weight:500}
 .griffe dd{margin:0 0 10px;color:var(--grau)}
@@ -109,14 +113,15 @@ dialog::backdrop{background:rgba(20,25,34,.6)}
 #buehne,#test{position:fixed;inset:0;background:#000;color:#fff;z-index:10;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .flaeche{position:absolute;left:50%;top:50%;overflow:hidden}
 #direkt{pointer-events:none}
-.lauftext{position:absolute;left:0;right:0;top:0;will-change:transform;font-weight:500;overflow-wrap:break-word}
+.lauftext{position:absolute;left:0;right:0;top:0;will-change:transform;overflow-wrap:break-word}
 .lauftext div{white-space:pre-wrap}
 #zahl{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:min(50vh,50vw);line-height:1;font-variant-numeric:tabular-nums}
 .zaehlt #lauf{opacity:.22}
 #hinweis{position:absolute;right:16px;bottom:12px;color:#9AA3B2;font-size:20px;font-weight:500;background:#000;padding:2px 8px}
 #tafel{position:absolute;left:0;right:0;bottom:0;padding:8px 12px 12px;background:#000;border-top:1px solid #2A3342;pointer-events:auto;text-align:center}
 #tafel-text{margin:0 0 8px;color:#C5CCD8;font-size:.9375rem}
-.tafel-reihe{display:flex;justify-content:center;align-items:center;gap:8px}
+#tafel.drueben{bottom:auto;top:0;border-top:0;border-bottom:1px solid #2A3342}
+.tafel-reihe{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
 .tafel-reihe button,.test-leiste button{background:#1D2430;color:#E3E7EE;border:0;border-radius:12px;min-height:52px;min-width:52px;padding:0 14px;font-weight:500}
 #tafel-tempo{min-width:44px;font-weight:700;font-variant-numeric:tabular-nums}
 .laeuft #tafel,.zaehlt #tafel,.still #tafel{display:none}
