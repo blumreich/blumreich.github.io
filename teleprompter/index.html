@@ -80,6 +80,11 @@
 
     <section>
       <h2>Schrift</h2>
+      <p class="feldname" id="l-schrift">Schriftart</p>
+      <div class="segmente" id="schrift" role="radiogroup" aria-labelledby="l-schrift">
+        <button type="button" role="radio" data-w="poppins">Poppins</button><button type="button" role="radio" data-w="schlicht">Schlicht</button><button type="button" role="radio" data-w="schmal">Schmal</button><button type="button" role="radio" data-w="buch">Buch</button>
+      </div>
+      <div class="probe"><div id="probe">So steht Dein Text im Lauf, in echter Größe.</div></div>
       <label class="regler"><span>Schriftgröße <output id="o-groesse"></output></span><input type="range" id="groesse" min="20" max="120" step="2"></label>
       <label class="regler"><span>Zeilenabstand <output id="o-zeile"></output></span><input type="range" id="zeile" min="1" max="2.2" step="0.05"></label>
       <label class="regler"><span>Seitenrand <output id="o-rand"></output></span><input type="range" id="rand" min="0" max="35" step="1"></label>

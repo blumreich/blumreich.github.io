@@ -7,12 +7,19 @@
      Das ist eine senkrechte Spiegelung aus Deiner Sicht.
    - lage = wohin die Oberkante des Telefons zeigt: 0 Kamera, 90 rechts, 180 zu Dir, 270 links. */
 "use strict";
-const FASSUNG = "1.0.0";
+const FASSUNG = "1.1.0";
 const SPEICHER = "blumreich-teleprompter-v1";
 const $ = id => document.getElementById(id);
 const mod360 = w => ((w % 360) + 360) % 360;
 
-const VORGABE = { lage: 270, drehung: 270, spiegelX: true, spiegelY: false, tempo: 120, countdown: 5, groesse: 44, zeile: 1.35, rand: 10 };
+const VORGABE = { lage: 270, drehung: 270, spiegelX: true, spiegelY: false, tempo: 120, countdown: 5, schrift: "poppins", groesse: 44, zeile: 1.35, rand: 10 };
+/* Außer Poppins kommen alle Schriften vom Telefon selbst (Android: Roboto, Roboto Condensed, Noto Serif), darum kein Nachladen */
+const SCHRIFTEN = {
+  poppins: 'Poppins,sans-serif',
+  schlicht: 'Roboto,"Segoe UI",Arial,sans-serif',
+  schmal: '"Roboto Condensed",sans-serif-condensed,"Arial Narrow",sans-serif',
+  buch: '"Noto Serif",Georgia,serif'
+};
 const BEISPIEL = "Hallo und schön, dass Du da bist.\n\nDas ist ein Beispieltext. Leg das Telefon unter das Glas und tippe auf den Bildschirm, dann läuft er los.\n\nEine leere Zeile gibt Dir eine kurze Pause zum Atmen.\n\nIst der Text zu schnell, wisch gegen die Leserichtung. Ist er zu langsam, wisch mit ihr.\n\nWenn alles passt, leg oben über das Zettel-Symbol ein neues Skript an und schreib Deinen eigenen Text.";
 
 /* ---------- Speichern ---------- */
@@ -30,6 +37,7 @@ function laden() {
   if (!skripte.length) skripte.push(neuesSkript(BEISPIEL));
   const e = Object.assign({}, VORGABE);
   for (const k in VORGABE) if (d.einstellungen && typeof d.einstellungen[k] === typeof VORGABE[k]) e[k] = d.einstellungen[k];
+  if (!Object.hasOwn(SCHRIFTEN, e.schrift)) e.schrift = VORGABE.schrift;
   return { skripte, aktiv: skripte.some(s => s.id === d.aktiv) ? d.aktiv : skripte[0].id, einstellungen: e };
 }
 function sichern() {
@@ -59,6 +67,7 @@ function textFuellen(el, text) {
   }));
 }
 function schriftSetzen(el, breite) {
+  el.style.fontFamily = SCHRIFTEN[E().schrift];
   el.style.fontSize = E().groesse + "px";
   el.style.lineHeight = E().zeile;
   el.style.padding = "0 " + Math.round(breite * E().rand / 100) + "px";
@@ -166,31 +175,35 @@ for (const [w, name] of LAGEN) {
   b.onclick = () => { lageWaehlen(w); geaendert(); };
   $("lagen").append(b);
 }
+const wert = b => isNaN(b.dataset.w) ? b.dataset.w : +b.dataset.w;
+for (const b of $("schrift").children) b.style.fontFamily = SCHRIFTEN[b.dataset.w];
 function wahl(gruppe, setzen) {
-  for (const b of $(gruppe).children) b.addEventListener("click", () => { setzen(+b.dataset.w); geaendert(); });
+  for (const b of $(gruppe).children) b.addEventListener("click", () => { setzen(wert(b)); geaendert(); });
 }
 /* Pfeiltasten in Auswahlgruppen */
-for (const g of ["lagen", "drehung", "countdown"]) $(g).addEventListener("keydown", e => {
+for (const g of ["lagen", "drehung", "countdown", "schrift"]) $(g).addEventListener("keydown", e => {
   const schritt = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], k = [...$(g).children], i = k.indexOf(document.activeElement);
   if (!schritt || i < 0) return;
   e.preventDefault(); const n = k[(i + schritt + k.length) % k.length]; n.focus(); n.click();
 });
 wahl("drehung", w => { E().drehung = w; });
 wahl("countdown", w => { E().countdown = w; });
+wahl("schrift", w => { E().schrift = w; });
 for (const k of ["spiegelX", "spiegelY"]) $(k).onchange = () => { E()[k] = $(k).checked; geaendert(); };
 for (const k of ["tempo", "groesse", "zeile", "rand"]) $(k).oninput = () => { E()[k] = +$(k).value; geaendert(); };
 function geaendert() { merken(); einstellungenZeigen(); }
 
 function einstellungenZeigen() {
   const e = E();
-  for (const [g, w] of [["lagen", e.lage], ["drehung", e.drehung], ["countdown", e.countdown]])
-    for (const b of $(g).children) { const an = +b.dataset.w === w; b.setAttribute("aria-checked", an); b.tabIndex = an ? 0 : -1; }
+  for (const [g, w] of [["lagen", e.lage], ["drehung", e.drehung], ["countdown", e.countdown], ["schrift", e.schrift]])
+    for (const b of $(g).children) { const an = wert(b) === w; b.setAttribute("aria-checked", an); b.tabIndex = an ? 0 : -1; }
   $("spiegelX").checked = e.spiegelX; $("spiegelY").checked = e.spiegelY;
   for (const k of ["tempo", "groesse", "zeile", "rand"]) $(k).value = e[k];
   $("o-tempo").textContent = e.tempo + " Wörter/Minute";
   $("o-groesse").textContent = e.groesse;
   $("o-zeile").textContent = e.zeile.toFixed(2).replace(".", ",");
   $("o-rand").textContent = e.rand + " %";
+  schriftSetzen($("probe"), $("probe").clientWidth);
   vorschauZeigen();
 }
 function vorschauZeigen() {
