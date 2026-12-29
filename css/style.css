@@ -891,3 +891,36 @@ details.funktion:hover{box-shadow:0 10px 28px rgba(20,40,50,.12)}
 .grund .weiter svg{width:16px;height:16px}
 #grundsaetze{scroll-margin-top:72px}
 .schritte.fuenf p{hyphens:auto;-webkit-hyphens:auto}
+
+/* ---------- Bestellseite bestellen.html (seit 29.12.2026) ---------- */
+.b-raster{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:32px}
+.b-raster [hidden]{display:none}
+.b-block{border:0;margin:0 0 30px;padding:0;min-width:0}
+.b-block legend{font-weight:700;font-size:1.15rem;padding:0;margin-bottom:12px}
+.b-programm{display:grid;grid-template-columns:auto 44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border:1.5px solid var(--linie);border-radius:var(--r-knopf);cursor:pointer}
+.b-programm+.b-programm{margin-top:8px}
+.b-programm:hover{border-color:var(--cyan)}
+.b-programm:has(input:checked){border-color:var(--cyan);background:var(--cyan-flaeche)}
+.b-programm:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
+.b-programm img{width:44px;height:44px}
+.b-programm small{display:block;color:var(--grau);font-size:.85rem;line-height:1.35}
+.b-preis{white-space:nowrap;text-align:right}.b-preis s{color:var(--grau);font-size:.88rem}
+.bestellung input[type=checkbox]{width:20px;height:20px;accent-color:var(--cyan);flex:none;margin:0}
+.b-felder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.b-feld{grid-column:span 6;display:block;font-weight:500;font-size:.92rem}
+.b-feld.halb{grid-column:span 3}.b-feld.drittel{grid-column:span 2}
+.b-feld small{font-weight:400;color:var(--grau)}
+.b-feld input,.b-feld select,.b-feld textarea,#b-text{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--card);border:1.5px solid #8A94A3;border-radius:var(--r-knopf);padding:11px 13px}
+.b-feld input:focus,.b-feld select:focus,.b-feld textarea:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
+.bestellung [aria-invalid]{border-color:#B42318}
+.b-ja{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px;font-size:.95rem}
+.b-summe{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--linie);padding-top:18px}
+.b-summe b{font-size:1.9rem;white-space:nowrap}
+.b-fehler{color:#B42318;font-weight:500;margin:14px 0 0}
+.bestellung .btn-haupt{width:100%;justify-content:center;margin-top:18px}
+#b-text{min-height:260px;font-size:.92rem}
+.b-knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.b-schritte{padding-left:1.2em;margin:0;color:var(--grau)}.b-schritte li{margin-bottom:.8em}.b-schritte b{color:var(--ink)}
+@media (max-width:980px){.b-raster{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.b-feld.halb,.b-feld.drittel{grid-column:span 6}.b-feld.plz{grid-column:span 2}.b-feld.ort{grid-column:span 4}
+  .b-programm{grid-template-columns:auto 36px minmax(0,1fr) auto;gap:10px;padding:11px}.b-programm img{width:36px;height:36px}.b-programm small{display:none}.b-preis s{display:block}}
