@@ -7,7 +7,7 @@
      Das ist eine senkrechte Spiegelung aus Deiner Sicht.
    - lage = wohin die Oberkante des Telefons zeigt: 0 Kamera, 90 rechts, 180 zu Dir, 270 links. */
 "use strict";
-const FASSUNG = "1.2.0";
+const FASSUNG = "1.3.0";
 const SPEICHER = "blumreich-teleprompter-v1";
 const $ = id => document.getElementById(id);
 const mod360 = w => ((w % 360) + 360) % 360;
@@ -115,6 +115,8 @@ function zettelZeigen() {
   $("umfang").textContent = umfangText(skript().text);
   $("btn-start").disabled = !skript().text.trim();
   $("btn-weiter").hidden = !(stelle && stelle.id === daten.aktiv);
+  $("btn-schicken").disabled = !skript().text.trim();
+  listeZeigen("liste-pc");
 }
 $("text").addEventListener("input", () => {
   const s = skript(); s.text = $("text").value; s.geaendert = Date.now(); stelle = null; merken(); zettelZeigen();
@@ -122,15 +124,15 @@ $("text").addEventListener("input", () => {
 $("text").addEventListener("change", () => { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); });
 
 /* ---------- Skripte ---------- */
-function listeZeigen() {
-  $("liste").replaceChildren(...daten.skripte.slice().sort((a, b) => b.geaendert - a.geaendert).map(s => {
+function listeZeigen(wohin) {
+  $(wohin).replaceChildren(...daten.skripte.slice().sort((a, b) => b.geaendert - a.geaendert).map(s => {
     const li = document.createElement("li"), auf = document.createElement("button"), b = document.createElement("b"), k = document.createElement("small"), weg = document.createElement("button");
     auf.type = weg.type = "button";
     auf.className = "oeffnen" + (s.id === daten.aktiv ? " aktiv" : "");
     b.textContent = (s.text.trim().split("\n")[0] || "Leeres Skript").slice(0, 80);
     k.textContent = umfangText(s.text);
     auf.append(b, k);
-    auf.onclick = () => { daten.aktiv = s.id; merken(); $("dlg-skripte").close(); zettelZeigen(); $("text").scrollTop = 0; };
+    auf.onclick = () => { daten.aktiv = s.id; merken(); $("dlg-skripte").close(); zettelZeigen(); $("text").scrollTop = 0; if (wohin === "liste-pc") $("text").focus(); };
     weg.className = "icon-btn weg"; weg.setAttribute("aria-label", "Löschen: " + b.textContent);
     weg.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
     weg.onclick = () => skriptLoeschen(s);
@@ -152,14 +154,129 @@ function skriptLoeschen(s) {
     merken(); zettelZeigen();
   });
 }
-$("btn-skripte").onclick = () => { listeZeigen(); $("dlg-skripte").showModal(); };
+$("btn-skripte").onclick = () => { listeZeigen("liste"); $("dlg-skripte").showModal(); };
 $("btn-skripte-zu").onclick = () => $("dlg-skripte").close();
 $("dlg-skripte").onclick = e => { if (e.target === $("dlg-skripte")) $("dlg-skripte").close(); };
-$("btn-neu").onclick = () => {
+$("btn-neu").onclick = $("btn-neu-pc").onclick = () => {
   let s = daten.skripte.find(x => !x.text.trim());
   if (!s) daten.skripte.push(s = neuesSkript(""));
   s.geaendert = Date.now(); daten.aktiv = s.id; merken(); $("dlg-skripte").close(); zettelZeigen(); $("text").focus();
 };
+
+/* ---------- Vom PC aufs Handy: QR-Codes ----------
+   Das Skript wird gepackt und in Teile zerlegt; der PC zeigt die Teile reihum, das Handy sammelt sie ein.
+   Inhalt eines Codes: Adresse der App + "#s=" + Kennung.Teil.Anzahl.Daten. Gedacht ist das Lesen in der App. Die Adresse
+   steht davor, damit es zur Not auch mit der Kamera-App geht (was hinter # steht, schickt der Browser nie an den Server). */
+const JE_TEIL = 700, MAX_TEILE = 99, MAX_TEXT = 1e6, TEILE_SPEICHER = "blumreich-teleprompter-teile";
+const kennung = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0; return h.toString(36); };
+const durch = (bytes, strom) => new Response(new Blob([bytes]).stream().pipeThrough(strom));
+
+async function inTeile(s) {
+  const gepackt = new Uint8Array(await durch(JSON.stringify({ i: s.id, t: s.text }), new CompressionStream("deflate-raw")).arrayBuffer());
+  let roh = ""; for (const b of gepackt) roh += String.fromCharCode(b);
+  const d = btoa(roh).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), n = Math.ceil(d.length / JE_TEIL);
+  return Array.from({ length: n }, (_, i) => location.origin + location.pathname + "#s=" + [kennung(d), i + 1, n, d.slice(i * JE_TEIL, (i + 1) * JE_TEIL)].join("."));
+}
+/* Nimmt den Inhalt eines Codes an. Ergebnis: null = nicht von uns, sonst { von, habe, skript } (skript erst, wenn alles da ist) */
+let sammlung = null;
+async function teilAnnehmen(inhalt) {
+  const m = /#s=([0-9a-z]+)\.(\d+)\.(\d+)\.([\w-]+)$/.exec(inhalt);
+  if (!m) return null;
+  const nr = +m[2], von = +m[3];
+  if (nr < 1 || nr > von || von > MAX_TEILE) return null;
+  if (!sammlung || sammlung.k !== m[1] || sammlung.von !== von) sammlung = { k: m[1], von, teile: {} };
+  sammlung.teile[nr] = m[4];
+  const habe = Object.keys(sammlung.teile).length;
+  if (habe < von) return { von, habe };
+  const d = Array.from({ length: von }, (_, i) => sammlung.teile[i + 1]).join(""); sammlung = null;
+  try {
+    if (kennung(d) !== m[1]) throw 0;
+    const roh = Uint8Array.from(atob(d.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    const s = JSON.parse(await durch(roh, new DecompressionStream("deflate-raw")).text());
+    if (typeof s.i !== "string" || typeof s.t !== "string" || s.t.length > MAX_TEXT) throw 0;
+    return { von, habe, skript: s };
+  } catch (e) { return { von, habe: 0 }; }
+}
+/* Dasselbe Skript wird ersetzt, außer es wurde am Handy selbst geändert: dann kommt die Fassung vom PC daneben */
+function skriptUebernehmen({ i, t }) {
+  let s = daten.skripte.find(x => x.vonPC === i && x.text === x.empfangen) || daten.skripte.find(x => x.id === i), wie = "Skript vom PC ist da.";
+  if (s && s.text !== t && s.text !== s.empfangen) { s = null; wie = "Am Handy war das Skript geändert. Die Fassung vom PC liegt jetzt daneben."; }
+  else if (s) wie = "Skript vom PC aktualisiert.";
+  if (!s) { s = neuesSkript(""); if (!daten.skripte.some(x => x.id === i)) s.id = i; daten.skripte.push(s); }
+  Object.assign(s, { text: t, empfangen: t, vonPC: i, geaendert: Date.now() });
+  daten.aktiv = s.id; stelle = null; merken(); sichern(); zettelZeigen(); $("text").scrollTop = 0;
+  melden(wie);
+}
+
+/* PC: zeigen */
+let qrUhr = 0;
+function qrMalen(feld) {
+  const c = $("qr"), rand = 4, n = feld.length + 2 * rand, g = Math.max(1, Math.floor(960 / n)), x = c.getContext("2d");
+  c.width = c.height = n * g; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.width); x.fillStyle = "#000";
+  feld.forEach((z, j) => z.forEach((an, i) => { if (an) x.fillRect((i + rand) * g, (j + rand) * g, g, g); }));
+}
+$("btn-schicken").onclick = async () => {
+  sichern();
+  let teile; try { teile = await inTeile(skript()); } catch (e) { melden("Dieser Browser kann das nicht. Nimm Chrome oder Edge in aktueller Fassung."); return; }
+  if (teile.length > MAX_TEILE) { melden("Dieses Skript ist zu lang zum Schicken. Teil es auf zwei Skripte auf."); return; }
+  const codes = teile.map(qrCode); let i = 0;
+  const zeigen = () => { qrMalen(codes[i]); $("qr-teil").textContent = codes.length > 1 ? "Teil " + (i + 1) + " von " + codes.length + ". Die Codes wechseln von selbst, halt die Kamera einfach ruhig darauf." : ""; i = (i + 1) % codes.length; };
+  clearInterval(qrUhr); zeigen(); if (codes.length > 1) qrUhr = setInterval(zeigen, 900);
+  $("dlg-schicken").showModal();
+};
+$("dlg-schicken").addEventListener("close", () => clearInterval(qrUhr));
+$("btn-schicken-zu").onclick = () => $("dlg-schicken").close();
+
+/* Handy: lesen */
+let kamera = null, scanLauf = 0;
+async function scanOeffnen() {
+  $("dlg-skripte").close();
+  if (!("BarcodeDetector" in window) || !navigator.mediaDevices) { melden("Hier kann die App keine Codes lesen. Scanne den Code mit der Kamera-App und öffne den Link in Chrome."); return; }
+  history.pushState({ teil: "scan" }, "");
+  const lauf = ++scanLauf, aktiv = () => lauf === scanLauf && !$("scan").hidden;
+  sammlung = null; $("scan").hidden = false; $("scan-text").textContent = "Kamera startet …";
+  try {
+    const leser = new BarcodeDetector({ formats: ["qr_code"] });
+    const k = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    if (!aktiv()) { k.getTracks().forEach(t => t.stop()); return; }
+    kamera = k; const bild = $("scan-bild"); bild.srcObject = k; await bild.play();
+    $("scan-text").textContent = "Halte die Kamera auf den Code am PC.";
+    let pannen = 0;
+    while (aktiv()) {
+      let funde = [];
+      try { funde = await leser.detect(bild); pannen = 0; } catch (e) { if (++pannen > 30) throw e; }
+      for (const f of funde) {
+        if (!aktiv()) return;
+        const r = await teilAnnehmen(f.rawValue);
+        if (!r || !aktiv()) continue;
+        if (r.skript) { if (navigator.vibrate) navigator.vibrate(80); history.back(); skriptUebernehmen(r.skript); return; }
+        $("scan-text").textContent = r.habe + " von " + r.von + " Teilen gelesen. Ruhig draufhalten.";
+      }
+      await new Promise(o => setTimeout(o, 60));
+    }
+  } catch (e) {
+    if (!aktiv()) return;
+    history.back();
+    melden(e && e.name === "NotAllowedError" ? "Die Kamera ist für die App gesperrt. Erlaube sie in Chrome bei den Website-Einstellungen." : "Das Lesen mit der Kamera ging nicht. Probier es noch einmal.");
+  }
+}
+function scanSchliessen() {
+  scanLauf++; $("scan").hidden = true;
+  if (kamera) { kamera.getTracks().forEach(t => t.stop()); kamera = null; $("scan-bild").srcObject = null; }
+}
+$("btn-holen").onclick = scanOeffnen;
+$("scan-zu").onclick = () => history.back();
+/* Notweg über die Kamera-App: jeder Code öffnet die App mit einem Teil in der Adresse, dazwischen merkt sich das Gerät die Teile */
+async function ausAdresse() {
+  if (!location.hash.startsWith("#s=")) return;
+  const h = location.hash; history.replaceState(history.state, "", location.pathname);
+  try { sammlung = JSON.parse(localStorage.getItem(TEILE_SPEICHER)); } catch (e) { sammlung = null; }
+  const r = await teilAnnehmen(h);
+  try { if (sammlung) localStorage.setItem(TEILE_SPEICHER, JSON.stringify(sammlung)); else localStorage.removeItem(TEILE_SPEICHER); } catch (e) { /* voll */ }
+  if (r && r.skript) skriptUebernehmen(r.skript);
+  else if (r) melden(r.habe + " von " + r.von + " Teilen gelesen. Scanne die übrigen Codes.");
+}
+addEventListener("hashchange", ausAdresse);
 
 /* ---------- Meldung ---------- */
 let meldeUhr = 0;
@@ -415,7 +532,8 @@ function testSchliessen() { if ($("test").hidden) return; $("test").hidden = tru
 function teilZeigen(teil) {
   if (teil !== "buehne") buehneSchliessen();
   if (teil !== "test") testSchliessen();
-  if (teil === "buehne" || teil === "test") { history.back(); return; }   // „Vorwärts“ dorthin gibt es nicht
+  if (teil !== "scan") scanSchliessen();
+  if (teil === "buehne" || teil === "test" || teil === "scan") { history.back(); return; }   // „Vorwärts“ dorthin gibt es nicht
   einstellungenOeffnen(teil === "einstellungen");
 }
 addEventListener("popstate", e => teilZeigen(e.state && e.state.teil));
@@ -432,6 +550,7 @@ document.addEventListener("visibilitychange", () => {
     sichern();
     if (zustand === "laeuft") zustandSetzen("pause");
     if (zustand === "zaehlt") zustandSetzen("bereit");
+    if (!$("scan").hidden) history.back();
   } else { wachBleiben(); if (anmeldung) anmeldung.update().catch(() => {}); }
 });
 addEventListener("pagehide", sichern);
@@ -451,7 +570,7 @@ $("btn-weiter").onclick = () => buehneOeffnen(stelle ? stelle.anteil : 0);
 /* ---------- Installieren und Aktualisieren ---------- */
 let frage = null;
 const alsApp = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
-$("install-text").textContent = alsApp ? "Die App ist installiert und läuft auch ohne Internet." : "In Chrome: Menü mit den drei Punkten, dann „Zum Startbildschirm hinzufügen“ und „Installieren“.";
+$("install-text").textContent = alsApp ? "Die App ist installiert und läuft auch ohne Internet." : matchMedia("(min-width:900px)").matches ? "In Chrome oder Edge: auf das Installieren-Symbol rechts in der Adresszeile klicken." : "In Chrome: Menü mit den drei Punkten, dann „Zum Startbildschirm hinzufügen“ und „Installieren“.";
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); frage = e; $("btn-install").hidden = false; });
 $("btn-install").onclick = async () => { if (!frage) return; frage.prompt(); await frage.userChoice; frage = null; $("btn-install").hidden = true; };
 addEventListener("appinstalled", () => { $("btn-install").hidden = true; $("install-text").textContent = "Installiert. Öffne sie ab jetzt über das Symbol am Startbildschirm."; });
@@ -474,3 +593,4 @@ if ("serviceWorker" in navigator) {
 /* ---------- Los ---------- */
 history.replaceState(null, "");
 zettelZeigen();
+ausAdresse();

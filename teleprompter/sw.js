@@ -3,8 +3,8 @@
    Der Cache-Speicher gehört der ganzen Adresse blumreich.github.io, darum nur eigene Einträge
    (Vorsilbe "teleprompter-") anfassen. */
 const VORSILBE = "teleprompter-";
-const VERSION = VORSILBE + "1.2.0";
-const DATEIEN = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest",
+const VERSION = VORSILBE + "1.3.0";
+const DATEIEN = ["./", "index.html", "app.css", "app.js", "qr.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-192.png",
   "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
   "fonts/Poppins-Regular.woff2", "fonts/Poppins-Medium.woff2", "fonts/Poppins-Bold.woff2"];

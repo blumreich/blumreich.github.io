@@ -26,11 +26,16 @@
     <button class="icon-btn" id="btn-einstellungen" type="button" aria-label="Einstellungen">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
   </header>
+  <aside class="seite">
+    <button class="btn leise breit" id="btn-neu-pc" type="button">Neues Skript</button>
+    <ul class="liste" id="liste-pc"></ul>
+  </aside>
   <main class="blatt">
     <textarea id="text" aria-label="Dein Skript" placeholder="Schreib hier, was Du sagen willst …" spellcheck="true"></textarea>
   </main>
   <footer class="leiste">
     <p id="umfang" class="umfang"></p>
+    <button class="btn haupt nur-pc" id="btn-schicken" type="button">Ans Handy schicken</button>
     <button class="btn haupt" id="btn-start" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true" class="voll"><path d="M7 4l13 8-13 8z"/></svg>Starten</button>
     <button class="btn leise" id="btn-weiter" type="button" hidden>Weiter, wo Du warst</button>
@@ -122,9 +127,34 @@
 <dialog id="dlg-skripte" aria-labelledby="skripte-titel">
   <div class="dlg-kopf"><h2 id="skripte-titel">Deine Skripte</h2>
     <button class="icon-btn dunkel" id="btn-skripte-zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <ul id="liste"></ul>
+  <ul class="liste" id="liste"></ul>
   <button class="btn haupt breit" id="btn-neu" type="button">Neues Skript</button>
+  <button class="btn leise breit" id="btn-holen" type="button">Vom PC holen</button>
 </dialog>
+
+<!-- PC: Skript als QR-Code zeigen -->
+<dialog id="dlg-schicken" aria-labelledby="schicken-titel">
+  <div class="dlg-kopf"><h2 id="schicken-titel">Ans Handy schicken</h2>
+    <button class="icon-btn dunkel" id="btn-schicken-zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="schicken">
+    <canvas id="qr" role="img" aria-label="QR-Code mit dem Skript"></canvas>
+    <div>
+      <ol>
+        <li>Öffne den Teleprompter am Handy.</li>
+        <li>Tippe oben auf das Zettel-Symbol und dann auf <b>Vom PC holen</b>.</li>
+        <li>Halte die Kamera auf den Code, bis das Handy fertig meldet.</li>
+      </ol>
+      <p id="qr-teil" class="klein"></p>
+      <p class="klein">Der Text steckt nur in diesem Code. Er geht nicht über das Internet.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Handy: Code vom PC lesen -->
+<div id="scan" hidden>
+  <video id="scan-bild" playsinline muted></video>
+  <div class="scan-leiste"><p id="scan-text" role="status"></p><button type="button" class="btn leise" id="scan-zu">Abbrechen</button></div>
+</div>
 
 <div class="toast" id="toast" role="status" hidden><span></span><button type="button" hidden></button></div>
 
@@ -159,6 +189,7 @@
   </div>
 </div>
 
+<script src="qr.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
